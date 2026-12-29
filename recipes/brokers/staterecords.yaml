@@ -1,0 +1,119 @@
+# StateRecords opt-out form, shared by 48 public brokers in the broker directory.
+# Written from the live public pages on 2026-12-29 without typing or submitting anything.
+# The form is the same platform as InfoTracer's (same field names and submit button).
+schema_version: 1
+id: staterecords
+name: StateRecords.org
+website: https://staterecords.org
+covers:
+  - "Alabamaarrestrecords.org"
+  - "Alaskaarrestrecords.org"
+  - "Arizonaarrestrecords.org"
+  - "Arkansasarrestrecords.org"
+  - "Coloradoarrestrecords.org"
+  - "Connecticutarrestrecords.org"
+  - "Delawarearrestrecords.org"
+  - "Floridaarrestrecords.org"
+  - "Georgiaarrestrecords.org"
+  - "Hawaiiarrestrecords.org"
+  - "https://staterecords.org"
+  - "Idahoarrestrecords.org"
+  - "Illinoisarrestrecords.org"
+  - "Indianaarrestrecords.org"
+  - "Iowaarrestrecords.org"
+  - "Kansasarrestrecords.org"
+  - "Kentuckyarrestrecords.org"
+  - "Louisianaarrestrecords.org"
+  - "Mainearrestrecords.org"
+  - "Marylandarrestrecords.org"
+  - "Massachusettsarrestrecords.org"
+  - "Michiganarrestrecords.org"
+  - "Mississippiarrestrecords.org"
+  - "Missouriarrestrecords.org"
+  - "Montanaarrestrecords.org"
+  - "Ncarrestrecords.org"
+  - "Nebraskaarrestrecords.org"
+  - "Nevadaarrestrecords.org"
+  - "Newhampshirearrestrecords.org"
+  - "Newjerseyarrestrecords.org"
+  - "Newmexicoarrestrecords.org"
+  - "Northdakotaarrestrecords.org"
+  - "Ohioarrestrecords.org"
+  - "Oklahomaarrestrecords.org"
+  - "Oregonarrestrecords.org"
+  - "Pennsylvaniaarrestrecords.org"
+  - "Rhodeislandarrestrecords.org"
+  - "Southcarolinaarrestrecords.org"
+  - "Southdakotaarrestrecords.org"
+  - "Tennesseearrestrecords.org"
+  - "Texasarrestrecords.org"
+  - "Utaharrestrecords.org"
+  - "Vermontarrestrecords.org"
+  - "Virginiaarrestrecords.org"
+  - "Washingtonarrestrecords.org"
+  - "Westvirginiaarrestrecords.org"
+  - "Wisconsinarrestrecords.org"
+  - "Wyomingarrestrecords.org"
+region: [US]
+automation: full
+status: draft
+last_verified: 2026-12-29
+
+search:
+  method: none
+  notes:
+    - "The site's name search leads to a paid results flow, so the app does not search it."
+
+removal:
+  method: web-form
+  entry_url: https://staterecords.org/optout
+  form_url: https://staterecords.org/do-not-sell-share-my-personal-information
+  before_form:
+    - action: click-if-present
+      selector: "#truste-consent-required"
+      why: "A cookie banner can cover the form. This button accepts only required cookies."
+  fields:
+    - selector: "#InfoPay_Core_Components_OptOuts_DataRemovalServiceModel_fname"
+      value: first_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: "#InfoPay_Core_Components_OptOuts_DataRemovalServiceModel_lname"
+      value: last_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: "#InfoPay_Core_Components_OptOuts_DataRemovalServiceModel_state"
+      value: state
+      type: select
+      required: true
+      disclosure: unknown
+      notes: "Required. Option values are two-letter codes (AL, AK, ...). Unlike InfoTracer, there is no 'All States' option."
+    - selector: "#InfoPay_Core_Components_OptOuts_DataRemovalServiceModel_city"
+      value: city
+      type: text
+      disclosure: unknown
+      notes: "Optional. Leave empty unless the user chooses to add it."
+  submit: "#dnsSubmitBtn"
+  captcha: always
+  captcha_provider: Cloudflare Turnstile
+  success_text: []
+  confirmation: record-selection
+  notes:
+    - "The form is rendered by JavaScript, so it only appears in a real browser."
+    - "The form posts to https://members.staterecords.org/removeMyData/."
+    - "The page says only the specific records the user selects are removed, and each record must be submitted separately. A volunteer test should confirm how records are selected."
+    - "The page says a confirmation should arrive within 15 days if the user asks for one."
+
+email_fallback:
+  to: privacy@staterecords.org
+  subject: "Request to delete my personal information"
+  includes: [first_name, last_name, state, email]
+  notes:
+    - "The opt-out page names privacy@staterecords.org. The broker directory lists support@staterecords.org for these brokers."
+
+sources:
+  - url: https://staterecords.org/optout
+    checked: 2026-12-29
+  - url: https://staterecords.org/do-not-sell-share-my-personal-information
+    checked: 2026-12-29
