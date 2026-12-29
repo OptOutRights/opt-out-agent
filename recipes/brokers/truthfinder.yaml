@@ -1,0 +1,62 @@
+# TruthFinder opt-out, shared by 16 public brokers in the broker directory.
+# On 2026-12-29 both opt-out links showed a Cloudflare bot check ("Just a moment...")
+# to automated browsers, so this recipe uses guided manual steps.
+schema_version: 1
+id: truthfinder
+name: TruthFinder
+website: https://www.truthfinder.com
+covers:
+  - "backgroundcheckme.org"
+  - "backgroundhawk.com"
+  - "criminal.com"
+  - "https://peoplesearchexpert.com/"
+  - "https://recordspage.org/"
+  - "instantcheckspy.com"
+  - "newyorkpublicrecords.org"
+  - "northcarolinapublicrecords.org"
+  - "oregonpublicrecords.org"
+  - "people-search.org"
+  - "publiclibraries.com"
+  - "publicrecordsreviews.com"
+  - "recordsquarry.com"
+  - "sheriffsdepartment.net"
+  - "southcarolinapublicrecords.com"
+  - "truthfinder.com"
+region: [US]
+automation: manual
+status: draft
+last_verified: 2026-12-29
+
+search:
+  method: manual
+  notes:
+    - "The bot check blocks automated searching. The user searches in a visible window."
+
+removal:
+  method: manual
+  entry_url: https://www.truthfinder.com/privacy-center
+  captcha: bot-wall
+  captcha_provider: Cloudflare
+  confirmation: unknown
+  manual_steps:
+    - "Open the TruthFinder opt-out page in the window the app shows you. If a 'Just a moment' check appears, wait or complete it."
+    - "Follow the page's steps to find your record. Enter only the details the page asks for."
+    - "Before you send anything, check the details against what your listing already shows. If the page asks for something new, decide whether you are comfortable sharing it."
+    - "If the page sends a confirmation email, open the link from that email."
+    - "Come back to the app and mark this broker as done, so it can remind you to check later."
+  notes:
+    - "The broker directory lists two opt-out links for this group: /privacy-center and /opt-out/v2/submit/. Both were blocked for automated browsers."
+    - "The exact form steps behind the bot check have not been verified."
+
+email_fallback:
+  to: privacy@truthfinder.com
+  subject: "Request to delete my personal information"
+  includes: [first_name, last_name, state, email]
+  notes:
+    - "Most brokers in 'covers' list privacy@truthfinder.com. Some list help@truthfinder.com or their own address."
+
+sources:
+  - url: https://www.truthfinder.com/privacy-center
+    checked: 2026-12-29
+  - url: https://www.truthfinder.com/opt-out/
+    checked: 2026-12-29

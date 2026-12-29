@@ -1,0 +1,120 @@
+# InfoTracer opt-out form, shared by 56 public brokers in the broker directory.
+# Written from the live public pages on 2026-12-29 without typing or submitting anything.
+schema_version: 1
+id: infotracer
+name: InfoTracer
+website: https://infotracer.com
+covers:
+  - "affordablebackgroundchecks.com"
+  - "Alabamaarrests.org"
+  - "Alaskaarrests.org"
+  - "Arizonaarrests.org"
+  - "Arkansasarrests.org"
+  - "Coloradoarrests.org"
+  - "Ctarrests.org"
+  - "dcarrests.org"
+  - "dewarrants.org"
+  - "Flarrests.org"
+  - "Georgiaarrests.org"
+  - "Govwarrantsearch.org"
+  - "Hawaiiarrests.org"
+  - "https://infotracer.com/"
+  - "https://www.oregonarrest.org/"
+  - "Idahoarrests.org"
+  - "Illinoisarrests.org"
+  - "Indianaarrests.org"
+  - "Iowaarrests.org"
+  - "Kansasarrests.org"
+  - "Kentuckyarrests.org"
+  - "Louisianaarrests.org"
+  - "Maarrests.org"
+  - "Mainearrests.org"
+  - "Marylandarrests.org"
+  - "Michiganarrests.org"
+  - "Minnesotaarrests.org"
+  - "Missouriarrests.org"
+  - "Montanaarrests.org"
+  - "Msarrests.org"
+  - "Ncarrests.org"
+  - "Ndarrests.org"
+  - "Nebraskaarrests.org"
+  - "Nevadaarrests.org"
+  - "Nharrests.org"
+  - "Njarrests.org"
+  - "Nmarrests.org"
+  - "Nyarrests.org"
+  - "Ohioarrests.org"
+  - "Oklahomaarrests.org"
+  - "Pennsylvaniaarrests.org"
+  - "Riarrests.org"
+  - "Scarrests.org"
+  - "Sdarrests.org"
+  - "Searchusapeople.com"
+  - "Tennesseearrests.org"
+  - "Texasarrests.org"
+  - "Usrecords.net"
+  - "Uswarrants.org"
+  - "Utaharrests.org"
+  - "Virginiaarrests.org"
+  - "Vtarrests.org"
+  - "Washingtonarrests.org"
+  - "Wisconsinarrests.org"
+  - "Wvarrests.org"
+  - "Wyomingarrests.org"
+region: [US]
+automation: full
+status: draft
+last_verified: 2026-12-29
+
+search:
+  method: none
+  notes:
+    - "InfoTracer's name search sends the user into a paid sign-up flow, so the app does not search it."
+    - "The removal form below asks for name and location directly, without a listing link."
+
+removal:
+  method: web-form
+  entry_url: https://infotracer.com/optout/
+  form_url: https://infotracer.com/do-not-sell-share-my-personal-information/
+  fields:
+    - selector: "#InfoPay_Core_Components_OptOuts_DataRemovalServiceModel_fname"
+      value: first_name
+      type: text
+      disclosure: listing
+    - selector: "#InfoPay_Core_Components_OptOuts_DataRemovalServiceModel_lname"
+      value: last_name
+      type: text
+      disclosure: listing
+    - selector: "#InfoPay_Core_Components_OptOuts_DataRemovalServiceModel_state"
+      value: state
+      type: select
+      disclosure: unknown
+      minimal_value: "ALL"
+      notes: "Option values are two-letter codes (AL, AK, ...). The form also offers 'All States' (ALL), which avoids revealing a state."
+    - selector: "#InfoPay_Core_Components_OptOuts_DataRemovalServiceModel_city"
+      value: city
+      type: text
+      disclosure: unknown
+      notes: "Not marked as required on the page. Leave empty unless the user chooses to add it."
+  submit: "#dnsSubmitBtn"
+  captcha: always
+  captcha_provider: Cloudflare Turnstile
+  success_text: []
+  confirmation: unknown
+  notes:
+    - "The entry_url is a privacy information page. The form is on the 'Do Not Sell' page linked from it."
+    - "The form posts to https://members.infotracer.com/removeMyData/."
+    - "What happens after submitting (a confirmation message, a list of records to select, or an email) must be confirmed by a volunteer test."
+
+email_fallback:
+  to: privacy@infotracer.com
+  subject: "Request to delete my personal information"
+  includes: [first_name, last_name, state, email]
+  notes:
+    - "Every broker in 'covers' lists this address in the broker directory."
+
+sources:
+  - url: https://infotracer.com/optout/
+    checked: 2026-12-29
+  - url: https://infotracer.com/do-not-sell-share-my-personal-information/
+    checked: 2026-12-29
