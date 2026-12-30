@@ -1,0 +1,37 @@
+{
+  "name": "opt-out-agent",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Find and remove your personal information from data broker websites. Runs entirely on your device.",
+  "license": "Apache-2.0",
+  "main": "dist/src/main/main.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.renderer.json && node scripts/copy-static.mjs",
+    "start": "install-electron && npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write \"src/**\" \"scripts/**\" \"tests/**\" \"*.{json,mjs,mts}\" \".github/**\"",
+    "format:check": "prettier --check \"src/**\" \"scripts/**\" \"tests/**\" \"*.{json,mjs,mts}\" \".github/**\"",
+    "validate:recipes": "npm run build && node dist/scripts/validate-recipes.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.3",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "playwright": "^1.66.1",
+    "yaml": "^2.9.1"
+  }
+}
