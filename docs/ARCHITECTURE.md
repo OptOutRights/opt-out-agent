@@ -102,12 +102,19 @@ last_verified: 2026-12-29
 | Profile (names, email, optional details) | Memory only, wiped at the end of the session | Encrypted local file |
 | Search results and screenshots | Memory only, wiped | Encrypted local file |
 | Search history | Not kept | Encrypted local file |
-| Listing links and request status (for re-checks) | Not kept **(to confirm)** | Encrypted local file |
+| Listing links and request status (for re-checks) | Not kept | Encrypted local file, deletable at any time (see below) |
 
 - The automated browser uses a **fresh profile** for each session and deletes it afterwards, so cookies and cache are not left behind.
 - Removal requests send **only what the listing already shows**, unless the user approves an extra disclosure.
 - A masked email (for example SimpleLogin or iCloud Hide My Email) is recommended for requests and confirmations.
 - Untrusted page content never controls what is sent; every action follows a reviewed recipe.
+
+**Keeping listing links for re-checks.** Users can choose to keep their listing links so the app can check later whether a listing was removed. This is:
+
+- **Strictly opt-in:** off by default, and the app works fully without it.
+- **Encrypted locally:** stored only on the user's device, never sent anywhere.
+- **Easy to delete:** one action deletes everything kept, at any time.
+- **Explained before it is turned on:** the app shows exactly what will be kept and why. Listing links can contain identifying information, such as a name and city in the web address, so the app says this plainly. Some brokers have no listing link (for example InfoTracer), so re-checking them means searching again with the user's name; the app lists which brokers this applies to.
 
 ## 7. Version 1 scope
 
@@ -154,4 +161,4 @@ Version 1 aims to get a working app into people's hands quickly, so it can be te
 
 ## 9. Open questions
 
-1. **Re-checks without stored data:** can users opt in to keep only listing links and request status, with no name or screenshots, so the app can verify removals later?
+None at the moment. Re-checks were decided: see "Keeping listing links for re-checks" in section 6.
