@@ -3,7 +3,7 @@ A free, open-source AI agent that helps you find and remove your personal inform
 
 ## Status
 
-Early development. The app currently opens an empty window; features are tracked in the [v1 issues](https://github.com/OptOutRights/opt-out-agent/issues). See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design and [`recipes/`](recipes/) for the broker recipe format.
+Early development. The app currently has the profile and search plan screens (nothing is searched yet); features are tracked in the [v1 issues](https://github.com/OptOutRights/opt-out-agent/issues). See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design and [`recipes/`](recipes/) for the broker recipe format.
 
 ## Run it locally
 
