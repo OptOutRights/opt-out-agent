@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1f1f1f;
+  background: #fafafa;
+}
+
+main {
+  max-width: 640px;
+  margin: 64px auto;
+  padding: 0 24px;
+}
+
+.muted {
+  color: #6b6b6b;
+  font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #ececec;
+    background: #1e1e1e;
+  }
+
+  .muted {
+    color: #a0a0a0;
+  }
+}
