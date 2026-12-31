@@ -1,0 +1,93 @@
+# USPhonebook: chosen as a first broker for version 1 (issue #4).
+# Its name search is free and public, so version 1 can show the full process:
+# search plan, search, match review, then removal.
+# Checked on 2026-12-30 from a home connection with a fresh Playwright browser.
+# The search pages loaded without a bot check. The opt-out page showed a
+# Cloudflare "Verify you are human" checkbox, so the removal steps stay manual
+# until a person passes the check once and the form behind it is recorded.
+schema_version: 1
+id: usphonebook
+name: USPhonebook
+website: https://www.usphonebook.com
+covers:
+  - "usphonebook.com"
+region: [US]
+automation: manual
+status: draft
+last_verified: 2026-12-30
+
+search:
+  method: url-template
+  url: "https://www.usphonebook.com/{first_name}-{last_name}/{state}"
+  sends: [first_name, last_name, state]
+  not_found_text:
+    - "0 Public Records Found"
+  result_fields:
+    item: "div.ls_contacts-people-finder-wrapper"
+    name: "h3.ls_number-text"
+    city: "div.ls_success-content-extra-info span.ls_success-black-text"
+    relatives: "div.ls_success-content-extra-info a.ls_success-blue-link"
+    link: "a.ls_contacts-btn"
+  notes:
+    - "Names and the state go into the URL in lower case, with spaces as hyphens, and the state as its full name, for example /john-smith/california."
+    - "A search for a common name in one state returned 89 result cards on one page. A made-up name returned HTTP 404, which is the site's real 'no results' answer."
+    - "Listing pages have URLs like /<name>/U followed by a long ID. The heading of each result card shows the name and usually the age."
+    - "The result_fields selectors were read from the page structure only; no listing was opened and no personal details were recorded."
+
+removal:
+  method: manual
+  entry_url: https://www.usphonebook.com/opt-out
+  form_url: https://privacy.usphonebook.com/optout
+  captcha: bot-wall
+  captcha_provider: Cloudflare
+  confirmation: unknown
+  fields:
+    # Recorded on 2026-12-30 by a person in their own browser (page saved
+    # after passing the check; nothing was typed or submitted). Kept for the
+    # guided steps and the disclosure check; the app does not fill this form.
+    - selector: "#firstName"
+      value: first_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: "#lastName"
+      value: last_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: "#email"
+      value: email
+      type: email
+      required: true
+      disclosure: extra
+      notes: "A masked email address is recommended."
+    - selector: "#state"
+      value: state
+      type: select
+      required: true
+      disclosure: listing
+      notes: "Two-letter state code. Asks for the current state of residence, which may differ from the state on an old listing; if so, it is an extra disclosure. There is no 'All States' option."
+  submit: "button[type='submit']"
+  manual_steps:
+    - "Open the USPhonebook opt-out page in your own browser. If a 'Verify you are human' box appears, tick it."
+    - "Under 'I am requesting as', keep 'The person whose information is being opted out'."
+    - "Enter your first name and last name. Leave 'Middle name' empty unless your listing shows it."
+    - "Enter an email address. A masked email is recommended, because USPhonebook may not already have your real one."
+    - "Choose your current state. If it is different from the state on your listing, decide whether you are comfortable sharing it."
+    - "Click 'Next' and follow the remaining steps. If the page asks for anything else, check it against your listing before sharing."
+    - "If USPhonebook sends a confirmation email, open the link from that email."
+    - "Come back to the app and mark this broker as done."
+  notes:
+    - "The directory's /opt-out link and the older /removal link both redirect to privacy.usphonebook.com/optout."
+    - "On 2026-12-30 a person ticked the checkbox in a visible Playwright window, but the check returned to 'Verify you are human' every time (a loop). Cloudflare appears to refuse automated browsers even after a human passes the check, so the app cannot fill this form in its automated browser."
+    - "The form was then recorded by a person in their own browser (see fields). The app guides the user through it instead of filling it."
+    - "The page is titled 'Right to Opt-out Request Form'. It says it is for residents of US states with privacy laws (such as California, Oregon and Texas) to opt out of the sale and sharing of personal information. It is not yet confirmed whether this also removes the listing from search results."
+    - "The form has more steps after 'Next' (it posts to /optout/next). Those steps, and what confirms the request, have not been seen yet."
+    - "The form also carries hidden fields for phone, date of birth, street address, city and ZIP. They were empty and may be used in a later step."
+    - "PeopleSearchNow appears to use a parallel setup (its opt-out redirects to privacy.peoplesearchnow.com/optout), so one recorded form may serve both. Not yet confirmed."
+
+sources:
+  - url: https://www.usphonebook.com/opt-out
+    checked: 2026-12-30
+  - url: https://privacy.usphonebook.com/optout
+    checked: 2026-12-30
