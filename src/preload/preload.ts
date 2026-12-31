@@ -9,5 +9,17 @@ contextBridge.exposeInMainWorld('optOut', {
   },
   submitProfile: (profile: unknown) => ipcRenderer.invoke('profile:submit', profile),
   approvePlan: (selections: unknown) => ipcRenderer.invoke('plan:approve', selections),
+  runSearch: () => ipcRenderer.invoke('search:run'),
+  openEngine: (siteId: unknown) => ipcRenderer.invoke('engine:open', siteId),
+  planRemoval: (ids: unknown) => ipcRenderer.invoke('removal:plan', ids),
+  sendRemoval: (listingId: unknown, approvedKeys: unknown) =>
+    ipcRenderer.invoke('removal:send', listingId, approvedKeys),
+  finishRemoval: (listingId: unknown) => ipcRenderer.invoke('removal:finished', listingId),
+  openConfirmation: (requestId: unknown, link: unknown) =>
+    ipcRenderer.invoke('confirm:open', requestId, link),
+  getTracker: () => ipcRenderer.invoke('tracker:get'),
+  turnOnTracker: () => ipcRenderer.invoke('tracker:turn-on'),
+  deleteTracker: () => ipcRenderer.invoke('tracker:delete-all'),
+  recheck: () => ipcRenderer.invoke('tracker:recheck'),
   clearSession: () => ipcRenderer.invoke('session:clear'),
 });

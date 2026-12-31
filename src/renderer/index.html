@@ -111,6 +111,10 @@
           <ul id="profile-errors" class="errors" role="alert"></ul>
           <button type="submit" class="primary">Continue to search plan</button>
         </form>
+        <p id="tracker-note" class="muted" hidden>
+          <button type="button" id="open-tracker">See saved requests</button>
+          <span id="tracker-note-text"></span>
+        </p>
       </section>
 
       <!-- Step 2: search plan -->
@@ -120,23 +124,66 @@
           <strong>Searching can share information.</strong>
           When the app searches a site, that site sees what was searched for, such as your name and
           state, even if it didn't have them before. Untick any site or detail you're not
-          comfortable sharing. Nothing runs until you press Approve.
+          comfortable sharing. Nothing runs until you press Approve and search.
         </div>
         <div id="plan-list"></div>
         <ul id="plan-errors" class="errors" role="alert"></ul>
         <div class="actions">
           <button type="button" id="plan-back">Back</button>
-          <button type="button" id="plan-approve" class="primary">Approve</button>
+          <button type="button" id="plan-approve" class="primary">Approve and search</button>
         </div>
       </section>
 
-      <!-- Step 3: approved -->
-      <section id="screen-approved" aria-labelledby="approved-title" hidden>
-        <h2 id="approved-title">Search plan approved</h2>
-        <p>The app will search these sites, sending only the details listed:</p>
-        <ul id="approved-list"></ul>
-        <p class="muted">Running the searches comes in the next version of the app.</p>
-        <button type="button" id="start-over">Start over and forget my details</button>
+      <!-- Step 3: search results and match review -->
+      <section id="screen-results" aria-labelledby="results-title" hidden>
+        <h2 id="results-title">Search results</h2>
+        <p id="search-status" class="muted" role="status"></p>
+        <ul id="site-summary" class="plain"></ul>
+        <div id="engine-list"></div>
+        <div id="listing-list"></div>
+        <ul id="results-errors" class="errors" role="alert"></ul>
+        <div class="actions">
+          <button type="button" id="results-continue" class="primary">Continue to removal</button>
+        </div>
+      </section>
+
+      <!-- Step 4: removal plan, sending and confirmation -->
+      <section id="screen-removal" aria-labelledby="removal-title" hidden>
+        <h2 id="removal-title">Removal</h2>
+        <div class="callout">
+          <strong>Check what each form will receive.</strong>
+          Anything the broker may not already have is marked: tick it to approve sharing it, or
+          leave it unticked to leave it out (when the form allows). Nothing is sent until you press
+          Approve and send.
+        </div>
+        <div id="removal-list"></div>
+        <div class="actions">
+          <button type="button" id="removal-done" class="primary">Done: tracking and wipe</button>
+        </div>
+      </section>
+
+      <!-- Step 5: tracking and wipe -->
+      <section id="screen-track" aria-labelledby="track-title" hidden>
+        <h2 id="track-title">Keep track of your requests</h2>
+        <div id="track-optin" class="callout">
+          <p>
+            <strong>Off by default.</strong> If you turn it on, the app keeps, for each request: the
+            broker's name, the listing link, the date sent and the status. Listing links often
+            include your name. The file is encrypted on this computer, and you can delete it at any
+            time. The app uses it to re-open each listing after a few days and tell you whether it
+            was removed.
+          </p>
+          <button type="button" id="track-on">Turn on tracking</button>
+        </div>
+        <p id="track-status" class="muted" role="status"></p>
+        <ul id="track-list" class="plain"></ul>
+        <div class="actions">
+          <button type="button" id="track-recheck">Check now</button>
+          <button type="button" id="track-delete">Delete everything saved</button>
+        </div>
+        <button type="button" id="start-over" class="primary">
+          Finish and forget this session
+        </button>
       </section>
 
       <p id="version" class="muted small"></p>
