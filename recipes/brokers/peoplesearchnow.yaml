@@ -1,0 +1,81 @@
+# PeopleSearchNow: second broker for version 1 (issue #4).
+# Checked on 2026-12-31 in a plain app window (Electron, default user agent),
+# with the generic name "John Smith". Nothing was typed into or submitted on
+# the opt-out form. Its search is free, and its opt-out form is the same
+# system as USPhonebook's (same fields, same host layout).
+schema_version: 1
+id: peoplesearchnow
+name: PeopleSearchNow
+website: https://www.peoplesearchnow.com
+covers:
+  - 'peoplesearchnow.com'
+region: [US]
+automation: full
+status: draft
+last_verified: 2026-12-31
+
+search:
+  method: url-template
+  url: 'https://www.peoplesearchnow.com/person/{first_name}-{last_name}_{state}'
+  sends: [first_name, last_name, state]
+  result_fields:
+    item: 'div.result-search-block'
+    name: "div.result-search-block-title [itemprop='name']"
+    age: 'div.result-search-block-desc p'
+    city: "div.result-search-block-desc span[itemprop='address']"
+    relatives: "a[itemprop='relatedTo']"
+    link: 'div.result-search-block-title a.btn'
+  notes:
+    - 'Names and the state go into the URL in lower case, with hyphens between words and an underscore before the state, for example /person/john-smith_california.'
+    - "A search for a common name returned result cards with 'Approximate Age', 'Current Location', 'Used to Live' and 'Related to'. Some cards had a different last name, so the matcher's name check matters here."
+    - "A made-up name returned a normal page with no result cards (no 'not found' text), so zero cards means no results."
+    - 'Address spans contain hidden copies of the city and state; the app reads visible text only.'
+    - 'Listing pages have URLs like /name/<name>/<long ID>.'
+
+removal:
+  method: web-form
+  entry_url: https://www.peoplesearchnow.com/opt-out
+  form_url: https://privacy.peoplesearchnow.com/optout
+  captcha: sometimes
+  captcha_provider: Cloudflare
+  confirmation: unknown
+  fields:
+    - selector: '#firstName'
+      value: first_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: '#lastName'
+      value: last_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: '#email'
+      value: email
+      type: email
+      required: true
+      disclosure: extra
+      notes: 'A masked email address is recommended.'
+    - selector: '#state'
+      value: state
+      type: select
+      required: true
+      disclosure: listing
+      notes: "Two-letter state code, current state of residence. There is no 'All States' option."
+  submit: "button[type='submit']"
+  manual_steps:
+    - "Open the PeopleSearchNow opt-out page. If a 'Verify you are human' box appears, tick it."
+    - "Under 'I am requesting as', keep the option for the person whose information is being opted out."
+    - "Enter your first name and last name. Leave 'Middle name' empty unless your listing shows it."
+    - 'Enter an email address. A masked email is recommended.'
+    - "Choose your current state, then click 'Next' and follow the remaining steps."
+    - 'If PeopleSearchNow sends a confirmation email, open the link from that email.'
+  notes:
+    - "The opt-out page loaded without a check in a plain app window on 2026-12-31. The form has a 'requestType' choice (subject or agent) that defaults to 'subject', which is what the app needs."
+    - "Like USPhonebook, the page is a 'Right to Opt-out Request Form' for residents of US states with privacy laws. Whether it also removes the listing from search results, and the steps after 'Next', still need a volunteer test."
+
+sources:
+  - url: https://www.peoplesearchnow.com/opt-out
+    checked: 2026-12-31
+  - url: https://www.peoplesearchnow.com/person/john-smith_california
+    checked: 2026-12-31

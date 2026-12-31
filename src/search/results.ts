@@ -26,12 +26,14 @@ export function extractionScript(fields: ResultFields): string {
   return `(() => {
   const f = ${JSON.stringify(fields)};
   const clean = (s) => (s || '').replace(/\\s+/g, ' ').trim();
-  const all = (root, sel) => sel ? [...root.querySelectorAll(sel)].map((n) => clean(n.textContent)).filter(Boolean) : [];
+  // innerText skips hidden text, which some sites repeat inside addresses.
+  const text = (n) => clean(n ? (n.innerText || n.textContent) : '');
+  const all = (root, sel) => sel ? [...root.querySelectorAll(sel)].map(text).filter(Boolean) : [];
   return [...document.querySelectorAll(f.item)].slice(0, 100).map((item) => {
     const linkEl = f.link ? item.querySelector(f.link) : null;
     const href = linkEl ? linkEl.getAttribute('href') : null;
     return {
-      name: f.name ? clean(item.querySelector(f.name)?.textContent) : clean(item.textContent).slice(0, 80),
+      name: f.name ? text(item.querySelector(f.name)) : text(item).slice(0, 80),
       ages: all(item, f.age),
       cities: all(item, f.city),
       relatives: all(item, f.relatives).slice(0, 20),

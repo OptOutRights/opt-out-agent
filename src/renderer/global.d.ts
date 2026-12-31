@@ -37,8 +37,15 @@ interface Listing {
   match: { level: 'likely' | 'possible' | 'unlikely'; reasons: string[] };
 }
 
+interface SiteSummary {
+  siteId: string;
+  name: string;
+  outcome: 'found' | 'none' | 'failed' | 'blocked';
+  count: number;
+}
+
 interface SearchOutcome {
-  sites: { siteId: string; name: string; outcome: 'found' | 'none' | 'failed'; count: number }[];
+  sites: SiteSummary[];
   engines: { siteId: string; name: string }[];
   listings: Listing[];
 }
@@ -89,6 +96,7 @@ interface OptOutApi {
     selections: { siteId: string; keys: string[] }[],
   ): Promise<{ approved: ApprovedSearch[]; errors: string[] }>;
   runSearch(): Promise<SearchOutcome>;
+  searchVisible(siteId: string): Promise<{ summary: SiteSummary; listings: Listing[] } | undefined>;
   openEngine(siteId: string): Promise<boolean>;
   planRemoval(ids: string[]): Promise<RemovalPlan[]>;
   sendRemoval(listingId: string, approvedKeys: string[]): Promise<SendResult>;

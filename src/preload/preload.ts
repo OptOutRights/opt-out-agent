@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('optOut', {
   submitProfile: (profile: unknown) => ipcRenderer.invoke('profile:submit', profile),
   approvePlan: (selections: unknown) => ipcRenderer.invoke('plan:approve', selections),
   runSearch: () => ipcRenderer.invoke('search:run'),
+  searchVisible: (siteId: unknown) => ipcRenderer.invoke('search:visible', siteId),
   openEngine: (siteId: unknown) => ipcRenderer.invoke('engine:open', siteId),
   planRemoval: (ids: unknown) => ipcRenderer.invoke('removal:plan', ids),
   sendRemoval: (listingId: unknown, approvedKeys: unknown) =>

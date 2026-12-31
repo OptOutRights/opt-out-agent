@@ -3,7 +3,7 @@ A free, open-source AI agent that helps you find and remove your personal inform
 
 ## Status
 
-Early development. The full version 1 path works for one broker (USPhonebook, recipe still a draft): search plan → search in a hidden app window → match review → removal plan with disclosure warnings → the app fills and sends the opt-out form after approval → confirmation link → opt-in encrypted tracking with re-checks → end-of-session wipe. Search engines open in the user's own browser, because they block automated searches. Features are tracked in the [v1 issues](https://github.com/OptOutRights/opt-out-agent/issues). See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design and [`recipes/`](recipes/) for the broker recipe format.
+Early development. The full version 1 path works for two brokers (USPhonebook and PeopleSearchNow, recipes still drafts): search plan → search in a hidden app window → match review → removal plan with disclosure warnings → the app fills and sends the opt-out form after approval → confirmation link → opt-in encrypted tracking with re-checks → end-of-session wipe. Search engines open in the user's own browser, because they block automated searches. If a broker shows a check such as "Verify you are human", the app opens it in a window for the user to complete, then reads the results. Run `npm run test:e2e` to drive the whole path against a pretend broker on your computer. Features are tracked in the [v1 issues](https://github.com/OptOutRights/opt-out-agent/issues). See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design and [`recipes/`](recipes/) for the broker recipe format.
 
 ## Run it locally
 

@@ -9,4 +9,17 @@ export default tseslint.config(
     files: ['scripts/*.mjs'],
     languageOptions: { globals: { console: 'readonly', process: 'readonly' } },
   },
+  {
+    // The end-to-end test runs in Node.js, and some of its callbacks run inside the app page.
+    files: ['e2e/*.mjs'],
+    languageOptions: {
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
+        URL: 'readonly',
+        URLSearchParams: 'readonly',
+        document: 'readonly',
+      },
+    },
+  },
 );

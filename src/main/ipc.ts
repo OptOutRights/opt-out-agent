@@ -43,7 +43,8 @@ function parseSelections(input: unknown): SiteSelection[] | undefined {
 export interface SiteSearchSummary {
   siteId: string;
   name: string;
-  outcome: 'found' | 'none' | 'failed';
+  /** blocked: the site showed a check (such as "Verify you are human") the user can complete. */
+  outcome: 'found' | 'none' | 'failed' | 'blocked';
   count: number;
 }
 
@@ -90,65 +91,117 @@ export function registerIpc(
     return result;
   });
 
+  type Scored = FoundListing & { match: ReturnType<typeof matchResult> };
+  type PageData = { text: string; title: string; results: RawResult[] };
+
+  const pageScript = (recipe: Recipe): string =>
+    `({ text: document.body ? document.body.innerText.slice(0, 5000) : '', title: document.title, results: ${extractionScript(recipe.search.result_fields!)} })`;
+
+  const searchTarget = (siteId: string): { recipe: Recipe; url: string } | undefined => {
+    const search = sessionStore
+      .get()
+      .approved?.find((s) => s.siteId === siteId && s.kind === 'broker');
+    const recipe = search ? recipeById(search.siteId) : undefined;
+    if (!search || !recipe?.search.url || !recipe.search.result_fields) return undefined;
+    const url = buildSearchUrl(recipe.search.url, search.sends);
+    return url ? { recipe, url } : undefined;
+  };
+
+  // A check page such as Cloudflare's "Just a moment..." or "Verify you are human".
+  const looksLikeCheck = (status: number, data?: PageData): boolean =>
+    status === 403 ||
+    status === 429 ||
+    status === 503 ||
+    /just a moment|verify you are human|attention required/i.test(data?.title ?? '');
+
+  const summarise = (
+    recipe: Recipe,
+    status: number,
+    data: PageData | undefined,
+  ): { summary: SiteSearchSummary; found: Scored[] } => {
+    const base = { siteId: recipe.id, name: recipe.name };
+    const none = (outcome: SiteSearchSummary['outcome']) => ({
+      summary: { ...base, outcome, count: 0 },
+      found: [],
+    });
+    if (status === 404 || (data && saysNotFound(data.text, recipe.search.not_found_text))) {
+      return none('none');
+    }
+    if (looksLikeCheck(status, data)) return none('blocked');
+    if (status === 0 || status >= 400 || !data) return none('failed');
+    const profile = sessionStore.get().profile!;
+    const found: Scored[] = data.results.map((raw, i) => ({
+      ...raw,
+      id: `${recipe.id}-${i}`,
+      siteId: recipe.id,
+      siteName: recipe.name,
+      age: findAge([raw.name, ...raw.ages]),
+      match: matchResult(profile, raw),
+    }));
+    const outcome = found.length > 0 ? 'found' : 'none';
+    return { summary: { ...base, outcome, count: found.length }, found };
+  };
+
+  // Replaces one site's results and keeps the list sorted, most likely first.
+  const storeListings = (siteId: string, found: Scored[]): Scored[] => {
+    const others = (sessionStore.get().listings ?? []).filter((l) => l.siteId !== siteId);
+    const listings = [...others, ...found].sort((a, b) => byLevel(a.match.level, b.match.level));
+    sessionStore.update({ listings });
+    return listings;
+  };
+  const forWindow = (listings: Scored[]) =>
+    listings.map((l) => ({ ...l, name: stripAge(l.name) || l.name }));
+
   // Runs the approved broker searches, one at a time, in hidden windows.
   ipcMain.handle('search:run', async () => {
     const { approved, profile } = sessionStore.get();
     if (!approved || !profile) return { sites: [], listings: [], engines: [] };
 
     const sites: SiteSearchSummary[] = [];
-    const listings: (FoundListing & { match: ReturnType<typeof matchResult> })[] = [];
+    sessionStore.update({ listings: [] });
     for (const search of approved.filter((s) => s.kind === 'broker')) {
-      const recipe = recipeById(search.siteId);
-      const fields = recipe?.search.result_fields;
-      const url = recipe?.search.url ? buildSearchUrl(recipe.search.url, search.sends) : undefined;
-      if (!recipe || !fields || !url) {
+      const target = searchTarget(search.siteId);
+      if (!target) {
         sites.push({ siteId: search.siteId, name: search.name, outcome: 'failed', count: 0 });
         continue;
       }
-      const script = `({ text: document.body ? document.body.innerText.slice(0, 5000) : '', results: ${extractionScript(fields)} })`;
-      const page = await browser.read<{ text: string; results: RawResult[] }>(url, script, (u) =>
+      const { recipe, url } = target;
+      const page = await browser.read<PageData>(url, pageScript(recipe), (u) =>
         isRecipeUrl(recipe, u),
       );
-      if (
-        page.status === 404 ||
-        (page.data && saysNotFound(page.data.text, recipe.search.not_found_text))
-      ) {
-        sites.push({ siteId: recipe.id, name: recipe.name, outcome: 'none', count: 0 });
-        continue;
-      }
-      if (page.status === 0 || page.status >= 400 || !page.data) {
-        sites.push({ siteId: recipe.id, name: recipe.name, outcome: 'failed', count: 0 });
-        continue;
-      }
-      const found = page.data.results.map((raw, i) => {
-        const listing: FoundListing = {
-          ...raw,
-          id: `${recipe.id}-${i}`,
-          siteId: recipe.id,
-          siteName: recipe.name,
-          age: findAge([raw.name, ...raw.ages]),
-        };
-        return { ...listing, match: matchResult(profile, raw) };
-      });
-      sites.push({
-        siteId: recipe.id,
-        name: recipe.name,
-        outcome: found.length > 0 ? 'found' : 'none',
-        count: found.length,
-      });
-      listings.push(...found);
+      const { summary, found } = summarise(recipe, page.status, page.data);
+      sites.push(summary);
+      storeListings(recipe.id, found);
     }
-    listings.sort((a, b) => byLevel(a.match.level, b.match.level));
-    sessionStore.update({ listings });
 
     const engines = approved
       .filter((s) => s.kind === 'search-engine')
       .map((s) => ({ siteId: s.siteId, name: s.name }));
-    return {
-      sites,
-      engines,
-      listings: listings.map((l) => ({ ...l, name: stripAge(l.name) || l.name })),
-    };
+    return { sites, engines, listings: forWindow(sessionStore.get().listings ?? []) };
+  });
+
+  // When a site showed a check, open the same search in a visible window. The
+  // user completes the check themselves; the app then reads the results.
+  ipcMain.handle('search:visible', async (_event, siteId: unknown) => {
+    const target = isString(siteId, 200) ? searchTarget(siteId) : undefined;
+    if (!target || !sessionStore.get().profile) return undefined;
+    const { recipe, url } = target;
+    const { win } = await browser.open(url, (u) => isRecipeUrl(recipe, u), mainWindow());
+    const stillChecking = `/just a moment|verify you are human|attention required/i.test(document.title)`;
+    const end = Date.now() + 3 * 60_000;
+    let ready = false;
+    while (!ready && Date.now() < end && !win.isDestroyed()) {
+      ready =
+        (await browser.run<boolean>(
+          win,
+          `document.readyState === 'complete' && !(${stillChecking})`,
+        )) === true;
+      if (!ready) await new Promise((r) => setTimeout(r, 1000));
+    }
+    const data = ready ? await browser.run<PageData>(win, pageScript(recipe)) : undefined;
+    if (!win.isDestroyed()) win.close();
+    const { summary, found } = summarise(recipe, data ? 200 : 0, data);
+    return { summary, listings: forWindow(storeListings(recipe.id, found)) };
   });
 
   // Search engines block automated browsers, so they open in the user's own

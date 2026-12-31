@@ -174,21 +174,13 @@ const OUTCOME_TEXT = {
   found: (n: number) => `${n} result${n === 1 ? '' : 's'} found`,
   none: () => 'No results',
   failed: () => "Couldn't search this site right now",
+  blocked: () => 'This site showed a check (such as "Verify you are human")',
 };
 const LEVEL_TEXT = { likely: 'Likely you', possible: 'Possibly you', unlikely: 'Probably not you' };
 
 function renderResults(outcome: SearchOutcome): void {
   $('search-status').textContent = 'Search finished. Nothing has been sent to any broker yet.';
-  $('site-summary').replaceChildren(
-    ...outcome.sites.map((site) =>
-      el(
-        'li',
-        {},
-        el('strong', { text: `${site.name}: ` }),
-        el('span', { text: OUTCOME_TEXT[site.outcome](site.count) }),
-      ),
-    ),
-  );
+  $('site-summary').replaceChildren(...outcome.sites.map(renderSiteSummary));
 
   if (outcome.engines.length > 0) {
     const box = el(
@@ -206,9 +198,45 @@ function renderResults(outcome: SearchOutcome): void {
     }
     $('engine-list').append(box);
   }
+  renderListings(outcome.listings);
+}
 
+// One line per site. If a site showed a check, offer to open it in a window
+// where the user completes the check; the app then reads the results.
+function renderSiteSummary(site: SiteSummary): HTMLElement {
+  const li = el(
+    'li',
+    {},
+    el('strong', { text: `${site.name}: ` }),
+    el('span', { text: OUTCOME_TEXT[site.outcome](site.count) }),
+  );
+  if (site.outcome === 'blocked' || site.outcome === 'failed') {
+    const button = el('button', {
+      text: site.outcome === 'blocked' ? 'Open it so I can finish the check' : 'Try in a window',
+    });
+    button.type = 'button';
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      button.textContent = 'Complete any check in the window that opened...';
+      const result = await window.optOut.searchVisible(site.siteId);
+      if (!result) {
+        button.disabled = false;
+        button.textContent = 'Try again';
+        return;
+      }
+      li.replaceWith(renderSiteSummary(result.summary));
+      renderListings(result.listings);
+    });
+    li.append(document.createTextNode(' '), button);
+  }
+  return li;
+}
+
+function renderListings(listings: Listing[]): void {
   const list = $('listing-list');
-  if (outcome.listings.length === 0) {
+  list.replaceChildren();
+  $<HTMLButtonElement>('results-continue').disabled = listings.length === 0;
+  if (listings.length === 0) {
     list.append(el('p', { text: 'No listings were found on the sites searched.' }));
     return;
   }
@@ -219,8 +247,7 @@ function renderResults(outcome: SearchOutcome): void {
       text: 'The app sorted them using your name, age range and city. Only the ones you mark "That\'s me" go on to removal.',
     }),
   );
-  for (const listing of outcome.listings) list.append(renderListing(listing));
-  $<HTMLButtonElement>('results-continue').disabled = false;
+  for (const listing of listings) list.append(renderListing(listing));
 }
 
 function renderListing(listing: Listing): HTMLElement {
@@ -465,13 +492,23 @@ $('start-over').addEventListener('click', async () => {
   await showTrackerNote();
 });
 
-async function showTrackerNote(): Promise<void> {
+async function showTrackerNote(autoCheck = false): Promise<void> {
   const tracker = await window.optOut.getTracker();
   $('tracker-note').hidden = !tracker.on || tracker.requests.length === 0;
+  if (!tracker.on || tracker.requests.length === 0) return;
+  if (autoCheck && tracker.due > 0) {
+    // Re-check due requests by itself when the app opens, so the user doesn't have to.
+    $('tracker-note-text').textContent = ` Re-checking ${tracker.due} saved request(s)...`;
+    const requests = await window.optOut.recheck();
+    const removed = requests.filter((r) => r.status === 'removed').length;
+    $('tracker-note-text').textContent =
+      ` Checked just now: ${removed} of ${requests.length} removed.`;
+    return;
+  }
   $('tracker-note-text').textContent =
     tracker.due > 0 ? ` ${tracker.due} request(s) are ready to re-check.` : '';
 }
-void showTrackerNote();
+void showTrackerNote(true);
 
 const versionEl = document.getElementById('version');
 if (versionEl) {

@@ -13,10 +13,11 @@
     "start": "install-electron && npm run build && electron .",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
     "lint": "eslint .",
-    "format": "prettier --write \"src/**\" \"scripts/**\" \"tests/**\" \"*.{json,mjs,mts}\" \".github/**\"",
-    "format:check": "prettier --check \"src/**\" \"scripts/**\" \"tests/**\" \"*.{json,mjs,mts}\" \".github/**\"",
+    "format": "prettier --write \"src/**\" \"scripts/**\" \"tests/**\" \"e2e/**\" \"*.{json,mjs,mts}\" \".github/**\"",
+    "format:check": "prettier --check \"src/**\" \"scripts/**\" \"tests/**\" \"e2e/**\" \"*.{json,mjs,mts}\" \".github/**\"",
     "validate:recipes": "npm run build && node dist/scripts/validate-recipes.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "install-electron && npm run build && node e2e/run.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
