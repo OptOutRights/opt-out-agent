@@ -3,11 +3,19 @@
 
 import type { Profile } from '../profile/profile';
 import type { ApprovedSearch, PlanSite } from '../plan/plan';
+import type { MatchResult } from '../match/match';
+import type { RemovalPlan } from '../removal/removal-plan';
+import type { FoundListing } from '../search/results';
+import type { TrackedRequest } from '../tracker/tracker';
 
-interface SessionState {
+export interface SessionState {
   profile?: Profile;
   plan?: PlanSite[];
   approved?: ApprovedSearch[];
+  listings?: (FoundListing & { match: MatchResult })[];
+  removalPlans?: Record<string, RemovalPlan>;
+  /** Requests sent this session. Saved to disk only if tracking is on. */
+  requests?: TrackedRequest[];
 }
 
 let state: SessionState = {};

@@ -3,7 +3,13 @@
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
-const screens = ['screen-profile', 'screen-plan', 'screen-approved'];
+const screens = [
+  'screen-profile',
+  'screen-plan',
+  'screen-results',
+  'screen-removal',
+  'screen-track',
+];
 function show(id: string): void {
   for (const screen of screens) $(screen).hidden = screen !== id;
   window.scrollTo(0, 0);
@@ -152,28 +158,357 @@ $('plan-approve').addEventListener('click', async () => {
   showErrors('plan-errors', result.errors);
   if (result.errors.length > 0) return;
 
-  $('approved-list').replaceChildren(
-    ...result.approved.map((search) =>
+  $('site-summary').replaceChildren();
+  $('engine-list').replaceChildren();
+  $('listing-list').replaceChildren();
+  showErrors('results-errors', []);
+  $<HTMLButtonElement>('results-continue').disabled = true;
+  $('search-status').textContent = 'Searching the approved sites. This can take a minute...';
+  show('screen-results');
+  renderResults(await window.optOut.runSearch());
+});
+
+// ---- Step 3: search results and match review ----
+
+const OUTCOME_TEXT = {
+  found: (n: number) => `${n} result${n === 1 ? '' : 's'} found`,
+  none: () => 'No results',
+  failed: () => "Couldn't search this site right now",
+  blocked: () => 'This site showed a check (such as "Verify you are human")',
+};
+const LEVEL_TEXT = { likely: 'Likely you', possible: 'Possibly you', unlikely: 'Probably not you' };
+
+function renderResults(outcome: SearchOutcome): void {
+  $('search-status').textContent = 'Search finished. Nothing has been sent to any broker yet.';
+  $('site-summary').replaceChildren(...outcome.sites.map(renderSiteSummary));
+
+  if (outcome.engines.length > 0) {
+    const box = el(
+      'div',
+      { className: 'callout' },
+      el('p', {
+        text: 'Search engines block automated searches, so they open in your own browser with the details you approved. Look for broker pages about you, and tell us about any broker the app does not cover yet.',
+      }),
+    );
+    for (const engine of outcome.engines) {
+      const button = el('button', { text: `Open ${engine.name} in my browser` });
+      button.type = 'button';
+      button.addEventListener('click', () => void window.optOut.openEngine(engine.siteId));
+      box.append(button);
+    }
+    $('engine-list').append(box);
+  }
+  renderListings(outcome.listings);
+}
+
+// One line per site. If a site showed a check, offer to open it in a window
+// where the user completes the check; the app then reads the results.
+function renderSiteSummary(site: SiteSummary): HTMLElement {
+  const li = el(
+    'li',
+    {},
+    el('strong', { text: `${site.name}: ` }),
+    el('span', { text: OUTCOME_TEXT[site.outcome](site.count) }),
+  );
+  if (site.outcome === 'blocked' || site.outcome === 'failed') {
+    const button = el('button', {
+      text: site.outcome === 'blocked' ? 'Open it so I can finish the check' : 'Try in a window',
+    });
+    button.type = 'button';
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      button.textContent = 'Complete any check in the window that opened...';
+      const result = await window.optOut.searchVisible(site.siteId);
+      if (!result) {
+        button.disabled = false;
+        button.textContent = 'Try again';
+        return;
+      }
+      li.replaceWith(renderSiteSummary(result.summary));
+      renderListings(result.listings);
+    });
+    li.append(document.createTextNode(' '), button);
+  }
+  return li;
+}
+
+function renderListings(listings: Listing[]): void {
+  const list = $('listing-list');
+  list.replaceChildren();
+  $<HTMLButtonElement>('results-continue').disabled = listings.length === 0;
+  if (listings.length === 0) {
+    list.append(el('p', { text: 'No listings were found on the sites searched.' }));
+    return;
+  }
+  list.append(
+    el('h3', { text: 'Which of these are you?' }),
+    el('p', {
+      className: 'muted',
+      text: 'The app sorted them using your name, age range and city. Only the ones you mark "That\'s me" go on to removal.',
+    }),
+  );
+  for (const listing of listings) list.append(renderListing(listing));
+}
+
+function renderListing(listing: Listing): HTMLElement {
+  const card = el('div', { className: `site listing ${listing.match.level}` });
+  card.dataset.listingId = listing.id;
+  const header = el(
+    'div',
+    { className: 'site-header' },
+    el('span', { className: 'site-name', text: listing.name }),
+    el('span', { className: 'tag', text: LEVEL_TEXT[listing.match.level] }),
+    el('span', { className: 'tag', text: listing.siteName }),
+  );
+  const facts = el('ul', { className: 'details' });
+  if (listing.age !== undefined) facts.append(el('li', { text: `Age: ${listing.age}` }));
+  if (listing.cities.length > 0) {
+    facts.append(el('li', { text: `Places: ${listing.cities.slice(0, 4).join('; ')}` }));
+  }
+  if (listing.relatives.length > 0) {
+    facts.append(el('li', { text: `Related people: ${listing.relatives.slice(0, 4).join(', ')}` }));
+  }
+  for (const reason of listing.match.reasons)
+    facts.append(el('li', { className: 'muted', text: reason }));
+
+  const choice = el('div', { className: 'choice' });
+  for (const [value, text] of [
+    ['me', "That's me"],
+    ['not', 'Not me'],
+  ] as const) {
+    const radio = el('input');
+    radio.type = 'radio';
+    radio.name = `choice-${listing.id}`;
+    radio.value = value;
+    radio.checked =
+      value === 'me' ? listing.match.level === 'likely' : listing.match.level !== 'likely';
+    choice.append(el('label', {}, radio, el('span', { text: ` ${text}` })));
+  }
+  card.append(header, facts, choice);
+  return card;
+}
+
+$('results-continue').addEventListener('click', async () => {
+  const ids = [...document.querySelectorAll<HTMLElement>('#listing-list .listing')]
+    .filter((card) => card.querySelector<HTMLInputElement>('input[value="me"]')?.checked)
+    .map((card) => card.dataset.listingId ?? '');
+  if (ids.length === 0) {
+    showErrors('results-errors', ['Mark at least one listing as "That\'s me", or finish.']);
+    return;
+  }
+  const plans = await window.optOut.planRemoval(ids);
+  $('removal-list').replaceChildren(...plans.map(renderRemoval));
+  show('screen-removal');
+});
+
+// ---- Step 4: removal ----
+
+function renderRemoval(plan: RemovalPlan): HTMLElement {
+  const card = el('div', { className: 'site' });
+  card.append(
+    el(
+      'div',
+      { className: 'site-header' },
+      el('span', { className: 'site-name', text: `${plan.siteName}: ${plan.listingName}` }),
+      el('span', {
+        className: 'tag',
+        text: plan.mode === 'auto' ? 'The app fills and sends the form' : 'Guided steps',
+      }),
+    ),
+  );
+  if (plan.draftNote) card.append(el('p', { className: 'muted', text: plan.draftNote }));
+  for (const error of plan.errors) card.append(el('p', { className: 'error', text: error }));
+
+  const fields = el('ul', { className: 'details' });
+  for (const field of plan.fields) {
+    const line = el('label', {});
+    if (field.needsApproval) {
+      const box = el('input');
+      box.type = 'checkbox';
+      box.className = 'approve-box';
+      box.dataset.key = field.key;
+      line.append(box);
+    } else {
+      line.append(el('span', { className: 'ok', text: '✓ ' }));
+    }
+    line.append(el('span', { text: `${field.label}: ` }), el('strong', { text: field.shown }));
+    if (field.required)
+      line.append(el('span', { className: 'muted', text: ' (required by the form)' }));
+    const li = el('li', {}, line);
+    if (field.warning) li.append(el('div', { className: 'warning', text: `⚠ ${field.warning}` }));
+    fields.append(li);
+  }
+  card.append(el('p', { className: 'muted', text: 'The form will receive:' }), fields);
+  if (plan.fields.some((f) => f.needsApproval)) {
+    card.append(
+      el('p', {
+        className: 'muted',
+        text: 'Tick each marked detail to approve sharing it. Details the form requires must be ticked before the request can be sent.',
+      }),
+    );
+  }
+  if (plan.mode === 'guided' && plan.steps.length > 0) {
+    const steps = el('ol');
+    for (const step of plan.steps) steps.append(el('li', { text: step }));
+    card.append(steps);
+  }
+
+  const status = el('p', { className: 'status', text: '' });
+  status.setAttribute('role', 'status');
+  const send = el('button', {
+    className: 'primary',
+    text: plan.mode === 'auto' ? 'Approve and send' : 'Open the form',
+  });
+  send.type = 'button';
+  send.disabled = plan.errors.length > 0;
+  const finished = el('button', { text: "I've finished" });
+  finished.type = 'button';
+  finished.hidden = true;
+  const after = el('div', { className: 'after' });
+
+  send.addEventListener('click', async () => {
+    const approved = [...card.querySelectorAll<HTMLInputElement>('.approve-box')]
+      .filter((box) => box.checked)
+      .map((box) => box.dataset.key ?? '');
+    send.disabled = true;
+    status.textContent = plan.mode === 'auto' ? 'Filling in the form...' : 'Opening the form...';
+    const result = await window.optOut.sendRemoval(plan.listingId, approved);
+    status.textContent = result.message;
+    status.className = `status ${result.state}`;
+    if (result.state === 'sent' && result.request) {
+      showConfirmation(after, result.request);
+    } else if (result.state === 'error') {
+      send.disabled = false;
+    } else {
+      send.disabled = false;
+      send.textContent = 'Try again';
+      finished.hidden = false;
+    }
+  });
+  finished.addEventListener('click', async () => {
+    const request = await window.optOut.finishRemoval(plan.listingId);
+    if (!request) return;
+    finished.hidden = true;
+    send.disabled = true;
+    status.textContent = 'Request recorded.';
+    showConfirmation(after, request);
+  });
+
+  card.append(el('div', { className: 'actions' }, send, finished), status, after);
+  return card;
+}
+
+function showConfirmation(container: HTMLElement, request: TrackedRequest): void {
+  const input = el('input');
+  input.type = 'url';
+  input.placeholder = 'Paste the confirmation link here';
+  input.className = 'wide';
+  const open = el('button', { text: 'Open link' });
+  open.type = 'button';
+  const message = el('p', { className: 'muted', text: '' });
+  open.addEventListener('click', async () => {
+    const result = await window.optOut.openConfirmation(request.id, input.value);
+    message.textContent = result.message;
+  });
+  container.replaceChildren(
+    el('p', {
+      text: `If ${request.siteName} emails you a confirmation link, paste it here. The app only opens links from ${request.siteName}.`,
+    }),
+    el('div', { className: 'row' }, input, open),
+    message,
+  );
+}
+
+$('removal-done').addEventListener('click', () => void showTracker());
+
+// ---- Step 5: tracking and wipe ----
+
+const STATUS_TEXT: Record<TrackStatus, string> = {
+  sent: 'Request sent',
+  confirmed: 'Confirmation link opened',
+  removed: 'Removed',
+  'still-listed': 'Still listed',
+  'check-failed': "Couldn't check",
+};
+
+const day = (iso: string): string => new Date(iso).toLocaleDateString();
+
+function renderRequests(requests: TrackedRequest[]): void {
+  $('track-list').replaceChildren(
+    ...requests.map((r) =>
       el(
         'li',
-        {},
-        el('strong', { text: search.name }),
-        el('span', { text: `: ${Object.values(search.sends).join(', ')}` }),
+        { className: `request ${r.status}` },
+        el('strong', { text: `${r.siteName}: ` }),
+        el('span', { text: STATUS_TEXT[r.status] }),
+        el('span', {
+          className: 'muted',
+          text: ` · sent ${day(r.sentAt)}${r.lastChecked ? ` · checked ${day(r.lastChecked)}` : ''}`,
+        }),
       ),
     ),
   );
-  show('screen-approved');
+}
+
+async function showTracker(): Promise<void> {
+  const tracker = await window.optOut.getTracker();
+  $('track-optin').hidden = tracker.on;
+  $<HTMLButtonElement>('track-on').disabled = !tracker.available;
+  $('track-status').textContent = tracker.on
+    ? 'Tracking is on. Requests are saved, encrypted, on this computer.'
+    : tracker.available
+      ? 'Tracking is off. Nothing will be saved after you finish.'
+      : "Tracking can't be turned on: this computer has no secure storage for the key.";
+  renderRequests(tracker.requests);
+  show('screen-track');
+}
+
+$('track-on').addEventListener('click', async () => {
+  const { ok } = await window.optOut.turnOnTracker();
+  if (!ok) $('track-status').textContent = "Tracking couldn't be turned on.";
+  await showTracker();
 });
 
-// ---- Step 3: approved ----
+$('track-recheck').addEventListener('click', async () => {
+  $('track-status').textContent = 'Checking each listing...';
+  renderRequests(await window.optOut.recheck());
+  $('track-status').textContent = 'Check finished.';
+});
+
+$('track-delete').addEventListener('click', async () => {
+  await window.optOut.deleteTracker();
+  await showTracker();
+});
+
+$('open-tracker').addEventListener('click', () => void showTracker());
 
 $('start-over').addEventListener('click', async () => {
   await window.optOut.clearSession();
   $<HTMLFormElement>('profile-form').reset();
-  $('plan-list').replaceChildren();
-  $('approved-list').replaceChildren();
+  for (const id of ['plan-list', 'site-summary', 'engine-list', 'listing-list', 'removal-list']) {
+    $(id).replaceChildren();
+  }
   show('screen-profile');
+  await showTrackerNote();
 });
+
+async function showTrackerNote(autoCheck = false): Promise<void> {
+  const tracker = await window.optOut.getTracker();
+  $('tracker-note').hidden = !tracker.on || tracker.requests.length === 0;
+  if (!tracker.on || tracker.requests.length === 0) return;
+  if (autoCheck && tracker.due > 0) {
+    // Re-check due requests by itself when the app opens, so the user doesn't have to.
+    $('tracker-note-text').textContent = ` Re-checking ${tracker.due} saved request(s)...`;
+    const requests = await window.optOut.recheck();
+    const removed = requests.filter((r) => r.status === 'removed').length;
+    $('tracker-note-text').textContent =
+      ` Checked just now: ${removed} of ${requests.length} removed.`;
+    return;
+  }
+  $('tracker-note-text').textContent =
+    tracker.due > 0 ? ` ${tracker.due} request(s) are ready to re-check.` : '';
+}
+void showTrackerNote(true);
 
 const versionEl = document.getElementById('version');
 if (versionEl) {
