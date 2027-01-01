@@ -1,0 +1,3049 @@
+{
+  "source": "https://github.com/OptOutRights/broker-directory",
+  "license": "CC BY 4.0, Opt Out Rights Foundation",
+  "brokers": [
+    {
+      "name": "AllPeople",
+      "domain": "allpeople.com",
+      "category": "People Search",
+      "sensitivity": 10,
+      "optOutUrl": "https://allpeople.info/removal",
+      "email": "webmaster@allpeople.com"
+    },
+    {
+      "name": "Alabamaarrestrecords.org",
+      "domain": "alabamaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Alabamaarrests.org",
+      "domain": "alabamaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Alabamacourtrecords.us",
+      "domain": "alabamacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://alabamacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Alaskaarrestrecords.org",
+      "domain": "alaskaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Alaskaarrests.org",
+      "domain": "alaskaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Alaskacourtrecords.us",
+      "domain": "alaskacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://alaskacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Arizonaarrestrecords.org",
+      "domain": "arizonaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Arizonaarrests.org",
+      "domain": "arizonaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Arizonacourtrecords.us",
+      "domain": "arizonacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://arizonacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Arkansasarrestrecords.org",
+      "domain": "arkansasarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Arkansasarrests.org",
+      "domain": "arkansasarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Arkansascourtrecords.us",
+      "domain": "arkansascourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://arkansascourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "ArrestWarrant",
+      "domain": "arrestwarrant.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://arrestwarrant.org/InfoPay%20Opt-Out%20New.pdf",
+      "email": "support@verifyrecords.com"
+    },
+    {
+      "name": "BeenVerified",
+      "domain": "beenverified.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.beenverified.com/svc/optout/search/comprehensive_optouts",
+      "email": "privacy@beenverified.com"
+    },
+    {
+      "name": "Californiaarrests.org",
+      "domain": "californiaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.californiaarrests.org/ccpaOptOut/"
+    },
+    {
+      "name": "Californiacourtrecords.us",
+      "domain": "californiacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://californiacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Coloradoarrestrecords.org",
+      "domain": "coloradoarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Coloradoarrests.org",
+      "domain": "coloradoarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Coloradocourtrecords.us",
+      "domain": "coloradocourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://coloradocourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Connecticutarrestrecords.org",
+      "domain": "connecticutarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Connecticutcourtrecords.us",
+      "domain": "connecticutcourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://connecticutcourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Ctarrests.org",
+      "domain": "ctarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Delawarearrestrecords.org",
+      "domain": "delawarearrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Delawarecourtrecords.us",
+      "domain": "delawarecourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://delawarecourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Flarrests.org",
+      "domain": "flarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Floridaarrestrecords.org",
+      "domain": "floridaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Floridacourtrecords.us",
+      "domain": "floridacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://floridacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Floridaresidentsdirectory",
+      "domain": "floridaresidentsdirectory.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.floridaresidentsdirectory.com/opt-out"
+    },
+    {
+      "name": "Georgiaarrestrecords.org",
+      "domain": "georgiaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Georgiaarrests.org",
+      "domain": "georgiaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Georgiacourtrecords.us",
+      "domain": "georgiacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://georgiacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Govwarrantsearch.org",
+      "domain": "govwarrantsearch.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Hawaiiarrestrecords.org",
+      "domain": "hawaiiarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Hawaiiarrests.org",
+      "domain": "hawaiiarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Hawaiicourtrecords.us",
+      "domain": "hawaiicourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://hawaiicourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Idahoarrestrecords.org",
+      "domain": "idahoarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Idahoarrests.org",
+      "domain": "idahoarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Idahocourtrecords.us",
+      "domain": "idahocourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://idahocourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Illinoisarrestrecords.org",
+      "domain": "illinoisarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Illinoisarrests.org",
+      "domain": "illinoisarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Illinoiscourtrecords.us",
+      "domain": "illinoiscourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://illinoiscourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Indianaarrestrecords.org",
+      "domain": "indianaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Indianaarrests.org",
+      "domain": "indianaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Indianacourtrecords.us",
+      "domain": "indianacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://indianacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "InfoPay",
+      "domain": "infopay.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.infopay.com/contact",
+      "email": "privacy@infopay.com"
+    },
+    {
+      "name": "InstantCheckmate",
+      "domain": "instantcheckmate.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.instantcheckmate.com/privacy-center",
+      "email": "support@instantcheckmate.com"
+    },
+    {
+      "name": "Intelius",
+      "domain": "intelius.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.intelius.com/privacy-center",
+      "email": "support@mailer.intelius.com"
+    },
+    {
+      "name": "Iowaarrestrecords.org",
+      "domain": "iowaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Iowaarrests.org",
+      "domain": "iowaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Iowacourtrecords.us",
+      "domain": "iowacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://iowacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Kansasarrestrecords.org",
+      "domain": "kansasarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Kansasarrests.org",
+      "domain": "kansasarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Kansascourtrecords.us",
+      "domain": "kansascourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://kansascourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Kentuckyarrestrecords.org",
+      "domain": "kentuckyarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Kentuckyarrests.org",
+      "domain": "kentuckyarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Kentuckycourtrecords.us",
+      "domain": "kentuckycourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://kentuckycourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Kidslivesafe",
+      "domain": "kidslivesafe.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.kidslivesafe.com/help-center/privacy-requests",
+      "email": "support@kidslivesafe.com"
+    },
+    {
+      "name": "Louisianaarrestrecords.org",
+      "domain": "louisianaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Louisianaarrests.org",
+      "domain": "louisianaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Louisianacourtrecords.us",
+      "domain": "louisianacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://louisianacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Maarrests.org",
+      "domain": "maarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Mainearrestrecords.org",
+      "domain": "mainearrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Mainearrests.org",
+      "domain": "mainearrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Mainecourtrecords.us",
+      "domain": "mainecourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://mainecourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Marylandarrestrecords.org",
+      "domain": "marylandarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Marylandarrests.org",
+      "domain": "marylandarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Marylandcourtrecords.us",
+      "domain": "marylandcourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://marylandcourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Massachusettsarrestrecords.org",
+      "domain": "massachusettsarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Massachusettscourtrecords.us",
+      "domain": "massachusettscourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://courtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Michiganarrestrecords.org",
+      "domain": "michiganarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Michiganarrests.org",
+      "domain": "michiganarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Michigancourtrecords.us",
+      "domain": "michigancourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://michigancourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Minnesotaarrests.org",
+      "domain": "minnesotaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Minnesotacourtrecords.us",
+      "domain": "minnesotacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://minnesotacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Mississippiarrestrecords.org",
+      "domain": "mississippiarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Mississippicourtrecords.us",
+      "domain": "mississippicourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://mississippicourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Missouriarrestrecords.org",
+      "domain": "missouriarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Missouriarrests.org",
+      "domain": "missouriarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Missouricourtrecords.us",
+      "domain": "missouricourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://missouricourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Montanaarrestrecords.org",
+      "domain": "montanaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Montanaarrests.org",
+      "domain": "montanaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Montanacourtrecords.us",
+      "domain": "montanacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://montanacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Msarrests.org",
+      "domain": "msarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "MyLife",
+      "domain": "mylife.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.mylife.com/privacyrequest",
+      "email": "membersupport@mylife.com"
+    },
+    {
+      "name": "Ncarrestrecords.org",
+      "domain": "ncarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Ncarrests.org",
+      "domain": "ncarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Ndarrests.org",
+      "domain": "ndarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Nebraskaarrestrecords.org",
+      "domain": "nebraskaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Nebraskaarrests.org",
+      "domain": "nebraskaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Nebraskacourtrecords.us",
+      "domain": "nebraskacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://nebraskacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Nevadaarrestrecords.org",
+      "domain": "nevadaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Nevadaarrests.org",
+      "domain": "nevadaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Nevadacourtrecords.us",
+      "domain": "nevadacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://nevadacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Newhampshirearrestrecords.org",
+      "domain": "newhampshirearrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Newhampshirecourtrecords.us",
+      "domain": "newhampshirecourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://newhampshirecourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Newjerseyarrestrecords.org",
+      "domain": "newjerseyarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Newjerseycourtrecords.us",
+      "domain": "newjerseycourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://newjerseycourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Newmexicoarrestrecords.org",
+      "domain": "newmexicoarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Newmexicocourtrecords.us",
+      "domain": "newmexicocourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://newmexicocourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Newyorkcourtrecords.us",
+      "domain": "newyorkcourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://newyorkcourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Nharrests.org",
+      "domain": "nharrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Njarrests.org",
+      "domain": "njarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Nmarrests.org",
+      "domain": "nmarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Northcarolinacourtrecords.us",
+      "domain": "northcarolinacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://northcarolinacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Northdakotaarrestrecords.org",
+      "domain": "northdakotaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Northdakotacourtrecords.us",
+      "domain": "northdakotacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://northdakotacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Nyarrests.org",
+      "domain": "nyarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Ohioarrestrecords.org",
+      "domain": "ohioarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Ohioarrests.org",
+      "domain": "ohioarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Ohiocourtrecords.us",
+      "domain": "ohiocourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://ohiocourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Ohioresidentdatabase",
+      "domain": "ohioresidentdatabase.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.ohioresidentdatabase.com/opt-out"
+    },
+    {
+      "name": "Oklahomaarrestrecords.org",
+      "domain": "oklahomaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Oklahomaarrests.org",
+      "domain": "oklahomaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Oklahomacourtrecords.us",
+      "domain": "oklahomacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://oklahomacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Oregonarrestrecords.org",
+      "domain": "oregonarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Oregoncourtrecords.us",
+      "domain": "oregoncourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://oregoncourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Ownerly",
+      "domain": "ownerly.com",
+      "category": "Real Estate",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.beenverified.com/svc/optout/search/comprehensive_optouts",
+      "email": "privacy@ownerly.com"
+    },
+    {
+      "name": "Pennsylvaniaarrestrecords.org",
+      "domain": "pennsylvaniaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Pennsylvaniaarrests.org",
+      "domain": "pennsylvaniaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Pennsylvaniacourtrecords.us",
+      "domain": "pennsylvaniacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://pennsylvaniacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Peoplesmart",
+      "domain": "peoplesmart.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.peoplesmart.com/app/optout/search",
+      "email": "privacy@peoplesmart.com"
+    },
+    {
+      "name": "Phonenumbers.org",
+      "domain": "phonenumbers.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://phonenumbers.org/optout/",
+      "email": "privacy@privacy.phonenumbers.org"
+    },
+    {
+      "name": "Propertychecker.com",
+      "domain": "propertychecker.com",
+      "category": "Real Estate",
+      "sensitivity": 9,
+      "optOutUrl": "https://propertychecker.com/optout",
+      "email": "privacy@propertychecker.com"
+    },
+    {
+      "name": "Quickpublicrecords",
+      "domain": "quickpublicrecords.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.quickpublicrecords.com/help-center/privacy-requests",
+      "email": "support@quickpublicrecords.com"
+    },
+    {
+      "name": "Rhodeislandarrestrecords.org",
+      "domain": "rhodeislandarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Rhodeislandcourtrecords.us",
+      "domain": "rhodeislandcourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://rhodeislandcourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Riarrests.org",
+      "domain": "riarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Scarrests.org",
+      "domain": "scarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Sdarrests.org",
+      "domain": "sdarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Searchusapeople.com",
+      "domain": "searchusapeople.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Southcarolinaarrestrecords.org",
+      "domain": "southcarolinaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Southcarolinacourtrecords.us",
+      "domain": "southcarolinacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://southcarolinacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Southdakotaarrestrecords.org",
+      "domain": "southdakotaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Southdakotacourtrecords.us",
+      "domain": "southdakotacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://southdakotacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Staterecords",
+      "domain": "staterecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Tennesseearrestrecords.org",
+      "domain": "tennesseearrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Tennesseearrests.org",
+      "domain": "tennesseearrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Tennesseecourtrecords.us",
+      "domain": "tennesseecourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://tennesseecourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Texasarrestrecords.org",
+      "domain": "texasarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Texasarrests.org",
+      "domain": "texasarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Texasarrestwarrants.org",
+      "domain": "texasarrestwarrants.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://texasarrestwarrants.org/contact"
+    },
+    {
+      "name": "Texascourtrecords.us",
+      "domain": "texascourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://texascourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Texaswarrantroundup.org",
+      "domain": "texaswarrantroundup.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://texaswarrantroundup.org/InfoPay%20Opt-Out%20New.pdf",
+      "email": "support@VerifyRecords.com"
+    },
+    {
+      "name": "TruthFinder",
+      "domain": "truthfinder.com",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://www.truthfinder.com/privacy-center",
+      "email": "privacy@truthfinder.com"
+    },
+    {
+      "name": "Usrecords.net",
+      "domain": "usrecords.net",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Uswarrants.org",
+      "domain": "uswarrants.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Utaharrestrecords.org",
+      "domain": "utaharrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Utaharrests.org",
+      "domain": "utaharrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Utahcourtrecords.us",
+      "domain": "utahcourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://utahcourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Vermontarrestrecords.org",
+      "domain": "vermontarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Vermontcourtrecords.us",
+      "domain": "vermontcourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://vermontcourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Virginiaarrestrecords.org",
+      "domain": "virginiaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Virginiaarrests.org",
+      "domain": "virginiaarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Virginiacourtrecords.us",
+      "domain": "virginiacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://virginiacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Vtarrests.org",
+      "domain": "vtarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Washingtonarrestrecords.org",
+      "domain": "washingtonarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Washingtonarrests.org",
+      "domain": "washingtonarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Washingtoncourtrecords.us",
+      "domain": "washingtoncourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://washingtoncourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Westvirginiaarrestrecords.org",
+      "domain": "westvirginiaarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Westvirginiacourtrecords.us",
+      "domain": "westvirginiacourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://westvirginiacourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Wisconsinarrestrecords.org",
+      "domain": "wisconsinarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Wisconsinarrests.org",
+      "domain": "wisconsinarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Wisconsincourtrecords.us",
+      "domain": "wisconsincourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://wisconsincourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Wvarrests.org",
+      "domain": "wvarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Wyomingarrestrecords.org",
+      "domain": "wyomingarrestrecords.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://staterecords.org/optout",
+      "email": "support@staterecords.org"
+    },
+    {
+      "name": "Wyomingarrests.org",
+      "domain": "wyomingarrests.org",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Wyomingcourtrecords.us",
+      "domain": "wyomingcourtrecords.us",
+      "category": "People Search",
+      "sensitivity": 9,
+      "optOutUrl": "https://wyomingcourtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Acxiom",
+      "domain": "acxiom.com",
+      "category": "Marketing",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.acxiom.com/optout/",
+      "email": "consumeradvo@acxiom.com"
+    },
+    {
+      "name": "Background Hawk",
+      "domain": "backgroundhawk.com",
+      "category": "Risk Mitigation",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.truthfinder.com/privacy-center",
+      "email": "privacy@truthfinder.com"
+    },
+    {
+      "name": "Backgroundcheckme.org",
+      "domain": "backgroundcheckme.org",
+      "category": "Risk Mitigation",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.truthfinder.com/privacy-center",
+      "email": "privacy@truthfinder.com"
+    },
+    {
+      "name": "California Criminal Records Search",
+      "domain": "californiacriminalrecordssearch.com",
+      "category": "Risk Mitigation",
+      "sensitivity": 8,
+      "optOutUrl": "https://californiacriminalrecords.org/contact"
+    },
+    {
+      "name": "CheckPeople",
+      "domain": "checkpeople.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://checkpeople.com/opt-out",
+      "email": "support@checkpeople.com"
+    },
+    {
+      "name": "CocoFinder",
+      "domain": "cocofinder.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://cocofinder.net/remove-my-info",
+      "email": "support@cocofinder.com"
+    },
+    {
+      "name": "Criminal.com",
+      "domain": "criminal.com",
+      "category": "Risk Mitigation",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+      "email": "feedback@criminal.com"
+    },
+    {
+      "name": "CriminalDataCheck",
+      "domain": "criminaldatacheck.com",
+      "category": "Risk Mitigation",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.intelius.com/privacy-center",
+      "email": "support@criminaldatacheck.com"
+    },
+    {
+      "name": "CriminalRecords.com",
+      "domain": "criminalrecords.com",
+      "category": "Risk Mitigation",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.intelius.com/privacy-center",
+      "email": "support@mailer.intelius.com"
+    },
+    {
+      "name": "Delaware Arrests",
+      "domain": "dewarrants.org",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "DOBsearch.com",
+      "domain": "dobsearch.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.beenverified.com/app/optout/search",
+      "email": "privacy@beenverified.com"
+    },
+    {
+      "name": "Equifax",
+      "domain": "equifax.com",
+      "category": "Financial",
+      "sensitivity": 8,
+      "optOutUrl": "https://myprivacy.equifax.com/opt-in-opt-out/personal-info",
+      "email": "usprivacy@equifax.com"
+    },
+    {
+      "name": "FastPeopleSearch.io",
+      "domain": "fastpeoplesearch.io",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://fastpeoplesearch.io/remove-my-info",
+      "email": "support@fastpeoplesearch.io"
+    },
+    {
+      "name": "FindPeopleFast.net",
+      "domain": "findpeoplefast.net",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://findpeoplefast.net/company/remove-my-info",
+      "email": "support@findpeoplefast.net"
+    },
+    {
+      "name": "FreePeopleSearch",
+      "domain": "freepeoplesearch.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://freepeoplesearch.com/opt-out",
+      "email": "support@freepeoplesearch.com"
+    },
+    {
+      "name": "InstantCheckSpy",
+      "domain": "instantcheckspy.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.truthfinder.com/privacy-center",
+      "email": "privacy@truthfinder.com"
+    },
+    {
+      "name": "OpenPeopleSearch",
+      "domain": "openpeoplesearch.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://openpeoplesearch.com/Consumer",
+      "email": "info@openpeoplesearch.com"
+    },
+    {
+      "name": "Oregon Arrests",
+      "domain": "oregonarrest.org",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "People-Search.org",
+      "domain": "people-search.org",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.truthfinder.com/privacy-center",
+      "email": "privacy@truthfinder.com"
+    },
+    {
+      "name": "PeopleFind.com",
+      "domain": "peoplefind.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.intelius.com/privacy-center",
+      "email": "support@mailer.intelius.com"
+    },
+    {
+      "name": "Persopo.com",
+      "domain": "persopo.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "email": "support@persopo.com"
+    },
+    {
+      "name": "Publicdatacheck.com",
+      "domain": "publicdatacheck.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.publicdatacheck.com/help-center/privacy-requests",
+      "email": "support@publicdatacheck.com"
+    },
+    {
+      "name": "Publicinfoservices.com",
+      "domain": "publicinfoservices.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.publicinfoservices.com/help-center/privacy-requests",
+      "email": "support@publicinfoservices.com"
+    },
+    {
+      "name": "Publicrecordreports.com",
+      "domain": "publicrecordreports.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.publicrecordreports.com/help-center/privacy-requests",
+      "email": "support@publicrecordreports.com"
+    },
+    {
+      "name": "Recordsfinder",
+      "domain": "recordsfinder.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://recordsfinder.com/optout/",
+      "email": "privacy@recordsfinder.com"
+    },
+    {
+      "name": "SearchPeopleFree.net",
+      "domain": "searchpeoplefree.net",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://searchpeoplefree.net/resource/remove-my-info"
+    },
+    {
+      "name": "Sync.me",
+      "domain": "sync.me",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://sync.me/unsubscribe/",
+      "email": "privacy@sync.me"
+    },
+    {
+      "name": "TransUnion",
+      "domain": "transunion.com",
+      "category": "Financial",
+      "sensitivity": 8,
+      "optOutUrl": "https://service.transunion.com/dss/ccpa_optout.page",
+      "email": "keith.mccawley@transunion.com"
+    },
+    {
+      "name": "TruePeopleSearch.net",
+      "domain": "truepeoplesearch.net",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://truepeoplesearch.net/remove-my-info"
+    },
+    {
+      "name": "TruthViewer",
+      "domain": "truthviewer.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.peoplesearcher.com/api/helper/optOutLight/search",
+      "email": "support@peoplesearcher.com"
+    },
+    {
+      "name": "US Search",
+      "domain": "ussearch.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.ussearch.com/privacy-center",
+      "email": "support@ussearch.com"
+    },
+    {
+      "name": "Washington DC Arrests",
+      "domain": "dcarrests.org",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Whitepages",
+      "domain": "whitepages.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://www.whitepages.com/suppression-requests",
+      "email": "support@whitepages.com"
+    },
+    {
+      "name": "ZabaSearch",
+      "domain": "zabasearch.com",
+      "category": "People Search",
+      "sensitivity": 8,
+      "optOutUrl": "https://suppression.peopleconnect.us/",
+      "email": "priorityoptout@intelius.com"
+    },
+    {
+      "name": "411.com",
+      "domain": "411.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.whitepages.com/suppression-requests",
+      "email": "support@whitepages.com"
+    },
+    {
+      "name": "411.info",
+      "domain": "411.info",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://411.info/manage/",
+      "email": "privacy@411.info"
+    },
+    {
+      "name": "Addresses.com",
+      "domain": "addresses.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.intelius.com/privacy-center",
+      "email": "priorityoptout@intelius.com"
+    },
+    {
+      "name": "AddressSearch.com",
+      "domain": "addresssearch.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.addresssearch.com/remove-info.php"
+    },
+    {
+      "name": "Affordable Background Checks",
+      "domain": "affordablebackgroundchecks.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "AnyWho",
+      "domain": "anywho.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.intelius.com/suppression-center/",
+      "email": "support@mailer.intelius.com"
+    },
+    {
+      "name": "ColoradoResidentDirectory",
+      "domain": "coloradoresidentdirectory.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.coloradoresidentdirectory.com/opt-out"
+    },
+    {
+      "name": "ConfidentialPhoneLookup.com",
+      "domain": "confidentialphonelookup.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.confidentialphonelookup.com/removals/"
+    },
+    {
+      "name": "Connecticut Resident Directory",
+      "domain": "connecticutresidentdirectory.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.connecticutresidentdirectory.com/opt-out"
+    },
+    {
+      "name": "EasyBackgroundChecks",
+      "domain": "easybackgroundchecks.com",
+      "category": "Risk Mitigation",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.intelius.com/suppression-center/",
+      "email": "priorityoptout@intelius.com"
+    },
+    {
+      "name": "Florida Voter Directory",
+      "domain": "floridavoterdirectory.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.floridavoterdirectory.com/opt-out"
+    },
+    {
+      "name": "FreeBackgroundChecks.com",
+      "domain": "freebackgroundchecks.com",
+      "category": "Risk Mitigation",
+      "sensitivity": 7,
+      "optOutUrl": "https://freebackgroundchecks.com/optout/",
+      "email": "privacy@freebackgroundchecks.com"
+    },
+    {
+      "name": "Freepeopledirectory",
+      "domain": "freepeopledirectory.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.freepeopledirectory.com/optout"
+    },
+    {
+      "name": "FreePhoneTracer",
+      "domain": "freephonetracer.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.beenverified.com/app/optout/search",
+      "email": "privacy@beenverified.com"
+    },
+    {
+      "name": "Glad I Know",
+      "domain": "gladiknow.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://gladiknow.com/opt-out",
+      "email": "privacy@gladiknow.com"
+    },
+    {
+      "name": "Homeflock",
+      "domain": "homeflock.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "email": "customer-service@homeflock.com"
+    },
+    {
+      "name": "IDCrawl",
+      "domain": "idcrawl.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.idcrawl.com/remove-my-information",
+      "email": "support@idcrawl.com"
+    },
+    {
+      "name": "Information.com",
+      "domain": "information.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://information.com/opt-out",
+      "email": "support@information.com"
+    },
+    {
+      "name": "LocateFamily",
+      "domain": "locatefamily.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://locatefamily.com/removal2.html"
+    },
+    {
+      "name": "NeighborWho",
+      "domain": "neighborwho.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.beenverified.com/app/optout/search",
+      "email": "support@neighborwho.com"
+    },
+    {
+      "name": "NewYorkPublicRecords.org",
+      "domain": "newyorkpublicrecords.org",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.truthfinder.com/privacy-center",
+      "email": "privacy@truthfinder.com"
+    },
+    {
+      "name": "NorthCarolinaPublicRecords.org",
+      "domain": "northcarolinapublicrecords.org",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.truthfinder.com/privacy-center",
+      "email": "privacy@truthfinder.com"
+    },
+    {
+      "name": "OpenPublicRecords",
+      "domain": "open-public-records.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.open-public-records.com/records_removal.htm"
+    },
+    {
+      "name": "OregonPublicRecords.org",
+      "domain": "oregonpublicrecords.org",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.truthfinder.com/privacy-center",
+      "email": "privacy@truthfinder.com"
+    },
+    {
+      "name": "PeekYou, LLC",
+      "domain": "peekyou.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.peekyou.com/about/contact/ccpa_optout/do_not_sell/",
+      "email": "info@peekyou.com"
+    },
+    {
+      "name": "PeopleByName",
+      "domain": "peoplebyname.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "email": "support@peoplebyname.com"
+    },
+    {
+      "name": "PublicDataUSA",
+      "domain": "publicdatausa.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://publicdatausa.com/optout",
+      "email": "support@usa-official.com"
+    },
+    {
+      "name": "PublicRecordCenter.com",
+      "domain": "publicrecordcenter.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.intelius.com/privacy-center",
+      "email": "support@mailer.intelius.com"
+    },
+    {
+      "name": "PublicRecords.com",
+      "domain": "publicrecords.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://suppression.peopleconnect.us/login",
+      "email": "support@mailer.intelius.com"
+    },
+    {
+      "name": "PublicRecordsCenter",
+      "domain": "publicrecordscenter.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.intelius.com/privacy-center",
+      "email": "support@mailer.intelius.com"
+    },
+    {
+      "name": "PublicRecordsNow",
+      "domain": "publicrecordsnow.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.publicrecordsnow.com/static/view/optout/"
+    },
+    {
+      "name": "Quick People Trace",
+      "domain": "quickpeopletrace.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.peoplefinders.com/opt-out",
+      "email": "privacy@peoplefinders.com"
+    },
+    {
+      "name": "Radaris",
+      "domain": "radaris.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://radaris.com/control-privacy",
+      "email": "customer-service@radaris.com"
+    },
+    {
+      "name": "Real People Search",
+      "domain": "realpeoplesearch.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://realpeoplesearch.com/about/remove-my-info",
+      "email": "support@realpeoplesearch.com"
+    },
+    {
+      "name": "RecordsPage",
+      "domain": "recordspage.org",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+      "email": "help@truthfinder.com"
+    },
+    {
+      "name": "RecordsQuarry",
+      "domain": "recordsquarry.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+      "email": "help@truthfinder.com"
+    },
+    {
+      "name": "Schmerms LLC",
+      "domain": "date-detective.app",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://mobile.date-detective.app/investigate-opt-out?origin=website",
+      "email": "privacy@date-detective.app"
+    },
+    {
+      "name": "Search Quarry",
+      "domain": "searchquarry.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://members.searchquarry.com/terms?tab=optout",
+      "email": "privacy@searchquarry.com"
+    },
+    {
+      "name": "SearchSystems Public Records",
+      "domain": "publicrecords.searchsystems.net",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://publicrecords.searchsystems.net/opt-out.php",
+      "email": "webmaster@searchsystems.net"
+    },
+    {
+      "name": "Snoopstation",
+      "domain": "snoopstation.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.intelius.com/privacy-center",
+      "email": "support@mailer.intelius.com"
+    },
+    {
+      "name": "SocialCatfish",
+      "domain": "socialcatfish.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://socialcatfish.com/opt-out/",
+      "email": "privacyrequests@socialcatfish.com"
+    },
+    {
+      "name": "SouthCarolinaPublicRecords.com",
+      "domain": "southcarolinapublicrecords.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+      "email": "help@truthfinder.com"
+    },
+    {
+      "name": "Spokeo",
+      "domain": "spokeo.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.spokeo.com/optout",
+      "email": "privacy@spokeo.com"
+    },
+    {
+      "name": "Spyfly",
+      "domain": "spyfly.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.spyfly.com/help-center/privacy-requests",
+      "email": "deletemyinfo@spyfly.com"
+    },
+    {
+      "name": "StateCourts",
+      "domain": "statecourts.org",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://www.statecourts.org/privacyform/",
+      "email": "privacy@statecourts.org"
+    },
+    {
+      "name": "Trustoria",
+      "domain": "trustoria.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://trustoria.com/control/privacy",
+      "email": "removals@trustoria.com"
+    },
+    {
+      "name": "United States Court Records",
+      "domain": "courtrecords.us",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://courtrecords.us/optout/",
+      "email": "privacy@courtrecords.us"
+    },
+    {
+      "name": "Unmask",
+      "domain": "unmask.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://unmask.com/opt-out/",
+      "email": "contact@unmask.com"
+    },
+    {
+      "name": "Verify Records",
+      "domain": "verifyrecords.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://members.verifyrecords.com/customer/opt-out",
+      "email": "support@verifyrecords.com"
+    },
+    {
+      "name": "VerifyPublicRecords.com",
+      "domain": "verifypublicrecords.com",
+      "category": "Risk Mitigation",
+      "sensitivity": 7,
+      "optOutUrl": "https://members.verifyrecords.com/customer/opt-out",
+      "email": "support@verifyrecords.com"
+    },
+    {
+      "name": "Veripages",
+      "domain": "veripages.com",
+      "category": "People Search",
+      "sensitivity": 7,
+      "optOutUrl": "https://veripages.com/inner/control-privacy",
+      "email": "removal@veripages.com"
+    },
+    {
+      "name": "AnalyticsIQ",
+      "domain": "analytics-iq.com",
+      "category": "Marketing",
+      "sensitivity": 6,
+      "optOutUrl": "https://privacyportal.onetrust.com/webform/f6a59500-f900-4652-b030-0cd51afe15a5/87ca07e4-e06c-4ad8-9aa6-ccbbaa8750c1",
+      "email": "privacy@analyticsiq.com"
+    },
+    {
+      "name": "AtData",
+      "domain": "atdata.com",
+      "category": "Marketing",
+      "sensitivity": 6,
+      "optOutUrl": "https://instantdata.atdata.com/optout",
+      "email": "privacy@atdata.com"
+    },
+    {
+      "name": "Backgroundcheckers",
+      "domain": "backgroundcheckers.net",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.backgroundcheckers.net/api/helper/optOutLight/search",
+      "email": "support@backgroundcheckers.net"
+    },
+    {
+      "name": "Black Pearl Group Limited",
+      "domain": "blackpearl.com",
+      "category": "Recruitment",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.blackpearl.com/privacy-opt-out",
+      "email": "privacy@blackpearl.com"
+    },
+    {
+      "name": "CallerSmart",
+      "domain": "callersmart.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.callersmart.com/data",
+      "email": "feedback@callersmart.com"
+    },
+    {
+      "name": "Canada411",
+      "domain": "canada411.ca",
+      "category": "People Search",
+      "sensitivity": 6,
+      "email": "privacy@yp.ca"
+    },
+    {
+      "name": "Checksecrets",
+      "domain": "checksecrets.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.checksecrets.com/api/helper/optOutLight/search",
+      "email": "support@checksecrets.com"
+    },
+    {
+      "name": "City-Data.com",
+      "domain": "city-data.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.city-data.com/privacy-form.php",
+      "email": "others@city-data.com"
+    },
+    {
+      "name": "Classmates.com",
+      "domain": "classmates.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.classmates.com/about/privacy#p-8",
+      "email": "privacy@classmates.com"
+    },
+    {
+      "name": "Datafy",
+      "domain": "datafy.com",
+      "category": "Marketing",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.datafy.com/opt-out",
+      "email": "support@datafy.com"
+    },
+    {
+      "name": "EmailTracer",
+      "domain": "emailtracer.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://emailtracer.com/optout",
+      "email": "privacy@emailtracer.com"
+    },
+    {
+      "name": "GovernmentRegistry.org",
+      "domain": "governmentregistry.org",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.governmentregistry.org/opt-out",
+      "email": "privacy@governmentregistry.org"
+    },
+    {
+      "name": "InmatesSearcher",
+      "domain": "inmatessearcher.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.inmatessearcher.com/api/helper/optOutLight/search",
+      "email": "support@inmatessearcher.com"
+    },
+    {
+      "name": "LionShare Marketing",
+      "domain": "lionsharemarketing.com",
+      "category": "Marketing",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.lionsharemarketing.com/ccpa-opt-out/",
+      "email": "webmaster@lionsharemarketing.com"
+    },
+    {
+      "name": "Mugshotlook",
+      "domain": "mugshotlook.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.mugshotlook.com/api/helper/optOutLight/search",
+      "email": "support@mugshotlook.com"
+    },
+    {
+      "name": "NJPropertyRecords",
+      "domain": "njpropertyrecords.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://njpropertyrecords.com/redaction",
+      "email": "Support@NJPropertyRecords.com"
+    },
+    {
+      "name": "NumberGuru",
+      "domain": "numberguru.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.beenverified.com/app/optout/search",
+      "email": "support@numberguru.com"
+    },
+    {
+      "name": "NumLookup",
+      "domain": "numlookup.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.numlookup.com/opt_out",
+      "email": "hello@NumLookup.com"
+    },
+    {
+      "name": "Nuwber",
+      "domain": "nuwber.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://nuwber.com/removal/link",
+      "email": "support@nuwber.com"
+    },
+    {
+      "name": "People Searchers",
+      "domain": "peoplesearcher.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.peoplesearcher.com/api/helper/optOutLight/search",
+      "email": "support@peoplesearcher.com"
+    },
+    {
+      "name": "PeopleSearch123",
+      "domain": "peoplesearch123.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.peoplesearch123.com/api/helper/optOutLight/search",
+      "email": "support@peoplesearch123.com"
+    },
+    {
+      "name": "PeopleSearchUSA",
+      "domain": "peoplesearchusa.org",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.peoplesearchusa.org/api/helper/optOutLight/search",
+      "email": "support@peoplesearchUSA.org"
+    },
+    {
+      "name": "Personsearchers",
+      "domain": "personsearchers.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.personsearchers.com/api/helper/optOutLight/search",
+      "email": "support@personsearchers.com"
+    },
+    {
+      "name": "PhoneBooks.com",
+      "domain": "phonebooks.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.phonebooks.com/opt-out",
+      "email": "support@phonebooks.com"
+    },
+    {
+      "name": "PhoneNumberInfo.us",
+      "domain": "phonenumberinfo.us",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://phonenumberinfo.us/contact.php",
+      "email": "info@phonenumberinfo.us"
+    },
+    {
+      "name": "Porch Group Media",
+      "domain": "porchgroupmedia.com",
+      "category": "Real Estate",
+      "sensitivity": 6,
+      "optOutUrl": "https://optout.porchgroupmedia.com/",
+      "email": "privacy@porchgroupmedia.com"
+    },
+    {
+      "name": "Privaterecords",
+      "domain": "privaterecords.net",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.privaterecords.net/api/helper/optOutLight/search",
+      "email": "support@privaterecords.net"
+    },
+    {
+      "name": "PrivateReports",
+      "domain": "privatereports.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.privatereports.com/api/helper/optOutLight/search",
+      "email": "support@privatereports.com"
+    },
+    {
+      "name": "PROFILE.SYSTEMS",
+      "domain": "profile.systems",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.spokeo.com/optout",
+      "email": "privacy@spokeo.com"
+    },
+    {
+      "name": "PropertyIQ",
+      "domain": "propertyiq.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.propertyiq.com/opt-out/address-search",
+      "email": "support@propertyiq.com"
+    },
+    {
+      "name": "PublicRecordsReviews",
+      "domain": "publicrecordsreviews.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+      "email": "help@truthfinder.com"
+    },
+    {
+      "name": "PublicSearcher",
+      "domain": "publicsearcher.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.publicsearcher.com/api/helper/optOutLight/search",
+      "email": "support@publicsearcher.com"
+    },
+    {
+      "name": "Rehold",
+      "domain": "rehold.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://rehold.com/control/privacy",
+      "email": "removals-rehold@rehold.com"
+    },
+    {
+      "name": "SealedRecords",
+      "domain": "sealedrecords.net",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.sealedrecords.net/api/helper/optOutLight/search",
+      "email": "support@sealedrecords.net"
+    },
+    {
+      "name": "SecretInfo",
+      "domain": "secretinfo.org",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.secretinfo.org/api/helper/optOutLight/search",
+      "email": "support@secretinfo.org"
+    },
+    {
+      "name": "SheriffsDepartment.net",
+      "domain": "sheriffsdepartment.net",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+      "email": "privacy@truthfinder.com"
+    },
+    {
+      "name": "Speedeon",
+      "domain": "speedeondata.com",
+      "category": "Marketing",
+      "sensitivity": 6,
+      "optOutUrl": "https://optout.speedeondata.com/",
+      "email": "privacy@speedeondata.com"
+    },
+    {
+      "name": "Tennhelp",
+      "domain": "tennhelp.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.tennhelp.com/public-resources/change-listing.html"
+    },
+    {
+      "name": "TruthRecord",
+      "domain": "truthrecord.org",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.truthrecord.org/api/helper/optOutLight/search",
+      "email": "support@truthrecord.org"
+    },
+    {
+      "name": "WeInform",
+      "domain": "weinform.org",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.weinform.org/api/helper/optOutLight/search",
+      "email": "support@weinform.org"
+    },
+    {
+      "name": "White Pages Canada",
+      "domain": "whitepages.ca",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.whitepages.com/suppression-requests",
+      "email": "support@whitepages.com"
+    },
+    {
+      "name": "Zlookup",
+      "domain": "zlookup.com",
+      "category": "People Search",
+      "sensitivity": 6,
+      "optOutUrl": "https://www.zlookup.com/opt_out",
+      "email": "hello@ZLOOKUP.com"
+    },
+    {
+      "name": "Advanced Background Checks",
+      "domain": "advancedbackgroundchecks.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.advancedbackgroundchecks.com/removal",
+      "email": "support@advancedbackgroundchecks.com"
+    },
+    {
+      "name": "Areacode-Lookup",
+      "domain": "areacode-lookup.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.areacode-lookup.com/optout"
+    },
+    {
+      "name": "Bumper",
+      "domain": "bumper.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.bumper.com/svc/optout/search/comprehensive_optouts",
+      "email": "privacy@bumper.com"
+    },
+    {
+      "name": "CaliforniaBrokers.org",
+      "domain": "californiabrokers.org",
+      "category": "People Search",
+      "sensitivity": 5,
+      "email": "contact@licensedata.org"
+    },
+    {
+      "name": "CaliforniaEngineering.org",
+      "domain": "californiaengineering.org",
+      "category": "People Search",
+      "sensitivity": 5,
+      "email": "contact@licensedata.org"
+    },
+    {
+      "name": "CaliforniaLicensing.org",
+      "domain": "californialicensing.org",
+      "category": "People Search",
+      "sensitivity": 5,
+      "email": "contact@licensedata.org"
+    },
+    {
+      "name": "CaliforniaNursing.org",
+      "domain": "californianursing.org",
+      "category": "People Search",
+      "sensitivity": 5,
+      "email": "contact@licensedata.org"
+    },
+    {
+      "name": "CaliforniaPharmacists.org",
+      "domain": "californiapharmacists.org",
+      "category": "People Search",
+      "sensitivity": 5,
+      "email": "contact@licensedata.org"
+    },
+    {
+      "name": "Canada Pages",
+      "domain": "canadapages.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.canadapages.com/privacy-policy.php"
+    },
+    {
+      "name": "ContractorsCalifornia.org",
+      "domain": "contractorscalifornia.org",
+      "category": "People Search",
+      "sensitivity": 5,
+      "email": "contact@licensedata.org"
+    },
+    {
+      "name": "Corporationwiki",
+      "domain": "corporationwiki.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.corporationwiki.com/profiles/public"
+    },
+    {
+      "name": "Cyberbackgroundchecks",
+      "domain": "cyberbackgroundchecks.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.cyberbackgroundchecks.com/removal",
+      "email": "support@cyberbackgroundchecks.com"
+    },
+    {
+      "name": "DexKnows.com",
+      "domain": "dexknows.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://privacyportal-cdn.onetrust.com/dsarwebform/dd6500c7-03cb-45b0-8bed-97ece55a892d/cfcefb69-41db-4aee-bd00-c702df72ee0f.html",
+      "email": "clientcareemail@thryv.com"
+    },
+    {
+      "name": "Familytreenow.com",
+      "domain": "familytreenow.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.familytreenow.com/optout",
+      "email": "support@familytreenow.com"
+    },
+    {
+      "name": "Fastbackgroundcheck",
+      "domain": "fastbackgroundcheck.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.fastbackgroundcheck.com/optout",
+      "email": "support@fastbackgroundcheck.com"
+    },
+    {
+      "name": "Fastpeoplesearch",
+      "domain": "fastpeoplesearch.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.fastpeoplesearch.com/optout",
+      "email": "support@fastpeoplesearch.com"
+    },
+    {
+      "name": "FireArmsCalifornia.org",
+      "domain": "firearmscalifornia.org",
+      "category": "People Search",
+      "sensitivity": 5,
+      "email": "contact@licensedata.org"
+    },
+    {
+      "name": "Lookify",
+      "domain": "lookify.io",
+      "category": "Real Estate",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.lookify.io/opt-out",
+      "email": "support@lookify.io"
+    },
+    {
+      "name": "MineralHolders",
+      "domain": "mineralholders.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.mineralholders.com/opt-out",
+      "email": "support@mineralholders.com"
+    },
+    {
+      "name": "National Public Data",
+      "domain": "nationalpublicdata.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://nationalpublicdata.com/optout.html",
+      "email": "Sales@NationalPublicData.com"
+    },
+    {
+      "name": "PeopleFinder",
+      "domain": "peoplefinder.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.intelius.com/privacy-center",
+      "email": "support@mailer.intelius.com"
+    },
+    {
+      "name": "Peoplefinders",
+      "domain": "peoplefinders.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.peoplefinders.com/opt-out",
+      "email": "privacy@peoplefinders.com"
+    },
+    {
+      "name": "PeopleSearch",
+      "domain": "peoplesearch.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.whitepages.com/suppression-requests",
+      "email": "support@whitepages.com"
+    },
+    {
+      "name": "PeopleSearchNow",
+      "domain": "peoplesearchnow.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.peoplesearchnow.com/opt-out",
+      "email": "support@peoplesearchnow.zendesk.com"
+    },
+    {
+      "name": "PeopleWin",
+      "domain": "peoplewin.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.spokeo.com/optout",
+      "email": "privacy@spokeo.com"
+    },
+    {
+      "name": "PrivateEye",
+      "domain": "privateeye.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.peoplefinders.com/opt-out",
+      "email": "privacy@peoplefinders.com"
+    },
+    {
+      "name": "Privatenumberchecker",
+      "domain": "privatenumberchecker.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.privatenumberchecker.com/removalrequest/",
+      "email": "support@privatenumberchecker.com"
+    },
+    {
+      "name": "Rain Street",
+      "domain": "rain-street.org",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://rain-street.org/page/privacy",
+      "email": "support@arrestfacts.com"
+    },
+    {
+      "name": "RevealPhoneOwner",
+      "domain": "revealphoneowner.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.revealphoneowner.com/data-removal/",
+      "email": "support@revealphoneowner.com"
+    },
+    {
+      "name": "Reverse Phone",
+      "domain": "reversephone.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.reversephone.com/svc/optout/search/optouts",
+      "email": "privacy@reversephone.com"
+    },
+    {
+      "name": "Reversephonecheck.com",
+      "domain": "reversephonecheck.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.reversephonecheck.com/optout/",
+      "email": "privacy@reversephonecheck.com"
+    },
+    {
+      "name": "ReversePhoneLookup",
+      "domain": "reversephonelookup.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.intelius.com/privacy-center",
+      "email": "support@mailer.intelius.com"
+    },
+    {
+      "name": "Revonect",
+      "domain": "revonect.com",
+      "category": "Marketing",
+      "sensitivity": 5,
+      "optOutUrl": "https://revonect.com/contact_search"
+    },
+    {
+      "name": "Searchpeoplefree",
+      "domain": "searchpeoplefree.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.searchpeoplefree.com/opt-out",
+      "email": "support@searchepeoplefree.com"
+    },
+    {
+      "name": "Smartbackgroundchecks",
+      "domain": "smartbackgroundchecks.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.smartbackgroundchecks.com/optout",
+      "email": "support@smartbackgroundchecks.com"
+    },
+    {
+      "name": "Truepeoplesearch",
+      "domain": "truepeoplesearch.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.truepeoplesearch.com/privacy?removal=true",
+      "email": "support@truepeoplesearch.com"
+    },
+    {
+      "name": "Usa-official",
+      "domain": "usa-official.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://usa-official.com/optout"
+    },
+    {
+      "name": "USPhoneBook",
+      "domain": "usphonebook.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.usphonebook.com/opt-out"
+    },
+    {
+      "name": "VoterRecords",
+      "domain": "voterrecords.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://voterrecords.com/faq",
+      "email": "admin@voterrecords.com"
+    },
+    {
+      "name": "Wyty",
+      "domain": "wyty.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.wyty.com/remove/",
+      "email": "support@wyty.com"
+    },
+    {
+      "name": "Yellow Pages Directory Inc.",
+      "domain": "yellowpagesdirectory.com",
+      "category": "People Search",
+      "sensitivity": 5,
+      "optOutUrl": "https://www.yellowpagesdirectory.com/support.php"
+    },
+    {
+      "name": "Ad Direct",
+      "domain": "addirectinc.com",
+      "category": "Marketing",
+      "sensitivity": 4,
+      "optOutUrl": "https://addirectinc.com/privacy-optout.html",
+      "email": "customerservice@addirectinc.com"
+    },
+    {
+      "name": "AlarmsCalifornia",
+      "domain": "alarmscalifornia.org",
+      "category": "People Search",
+      "sensitivity": 4,
+      "email": "contact@licensedata.org"
+    },
+    {
+      "name": "All Biz",
+      "domain": "allbiz.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.allbiz.ca/removal",
+      "email": "webmaster@allbiz.com"
+    },
+    {
+      "name": "All Web Leads",
+      "domain": "awl.com",
+      "category": "Marketing",
+      "sensitivity": 4,
+      "optOutUrl": "https://privacyportal-eu.onetrust.com/webform/031dc37f-2093-4055-9d04-22f83329fe9f/a4fb8ed6-8389-4a17-a3be-ca808c6b300e",
+      "email": "onlineops@awl.com"
+    },
+    {
+      "name": "America Phone Book",
+      "domain": "americaphonebook.com",
+      "category": "People Search",
+      "sensitivity": 4
+    },
+    {
+      "name": "ATTOM",
+      "domain": "attomdata.com",
+      "category": "Real Estate",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.attomdata.com/privacy/ccpa-request-form-7233695024/",
+      "email": "privacy@attomdata.com"
+    },
+    {
+      "name": "Audienceacuity.com",
+      "domain": "audienceacuity.com",
+      "category": "Marketing",
+      "sensitivity": 4,
+      "optOutUrl": "https://optout.audienceacuity.com/",
+      "email": "privacy@audienceacuity.com"
+    },
+    {
+      "name": "Bizarchive",
+      "domain": "bizarchive.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.archives.business/removal",
+      "email": "webmaster@bizarchive.com"
+    },
+    {
+      "name": "Centeda",
+      "domain": "centeda.com",
+      "category": "Marketing",
+      "sensitivity": 4,
+      "optOutUrl": "https://centeda.com/control/privacy",
+      "email": "ccpa@centeda.com"
+    },
+    {
+      "name": "Clustrmaps",
+      "domain": "clustrmaps.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://clustrmaps.com/bl/opt-out",
+      "email": "support@clustrmaps.com"
+    },
+    {
+      "name": "Courtcasefinder",
+      "domain": "courtcasefinder.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://courtcasefinder.com/optout",
+      "email": "privacy@courtcasefinder.com"
+    },
+    {
+      "name": "Courtrec",
+      "domain": "courtrec.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://dashboard.courtrec.com/opt-out?_gl=1*1gh99gl*_gcl_au*MTMzODI0NjgxNC4xNzcxMzU0MDcy*_ga*Njk1MDUwMDk1LjE3NzEzNTQwNzM.*_ga_MDKRBBVJ47*czE3NzEzNTQwNzIkbzEkZzAkdDE3NzEzNTQwNzMkajU5JGwwJGgyMTE0NjE4NzU4",
+      "email": "support@courtrec.com"
+    },
+    {
+      "name": "DentistsCalifornia.org",
+      "domain": "dentistscalifornia.org",
+      "category": "People Search",
+      "sensitivity": 4,
+      "email": "contact@licensedata.org"
+    },
+    {
+      "name": "Evorra",
+      "domain": "evorra.com",
+      "category": "Marketing",
+      "sensitivity": 4,
+      "optOutUrl": "https://evorra.com/opt-out/",
+      "email": "privacy@evorra.com"
+    },
+    {
+      "name": "FloridaParcels",
+      "domain": "floridaparcels.com",
+      "category": "Real Estate",
+      "sensitivity": 4,
+      "optOutUrl": "https://floridaparcels.com/redaction/",
+      "email": "info@areaplot.com"
+    },
+    {
+      "name": "Infotracer",
+      "domain": "infotracer.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://infotracer.com/optout/",
+      "email": "privacy@infotracer.com"
+    },
+    {
+      "name": "Michigan Residents Directory Database",
+      "domain": "michiganresidentdatabase.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.michiganresidentdatabase.com/opt-out"
+    },
+    {
+      "name": "MissionWired",
+      "domain": "missionwired.com",
+      "category": "Marketing",
+      "sensitivity": 4,
+      "optOutUrl": "https://info.missionwired.com/personal-information-request",
+      "email": "info@missionwired.com"
+    },
+    {
+      "name": "MonitorBase",
+      "domain": "monitorbase.com",
+      "category": "Financial",
+      "sensitivity": 4,
+      "optOutUrl": "https://my.monitorbase.com/privacypolicy",
+      "email": "privacy@monitorbase.com"
+    },
+    {
+      "name": "NC Residents Directory Database",
+      "domain": "northcarolinaresidentdatabase.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://northcarolinaresidentdatabase.com/opt-out"
+    },
+    {
+      "name": "Neighbor.Report",
+      "domain": "neighbor.report",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://neighbor.report/remove",
+      "email": "help@neighbor.report"
+    },
+    {
+      "name": "NotariesCalifornia.com",
+      "domain": "notariescalifornia.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.notariescalifornia.com/about#contact",
+      "email": "contact@licensedata.org"
+    },
+    {
+      "name": "OfficialUSA",
+      "domain": "officialusa.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.officialusa.com/opt-out/",
+      "email": "support@officialusa.com"
+    },
+    {
+      "name": "PeopleSearchExpert",
+      "domain": "peoplesearchexpert.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.truthfinder.com/privacy-center",
+      "email": "privacy@truthfinder.com"
+    },
+    {
+      "name": "PeopleWhiz",
+      "domain": "peoplewhiz.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.peoplewhiz.com/optout",
+      "email": "support@peoplewhiz.com"
+    },
+    {
+      "name": "PropertyReach",
+      "domain": "propertyreach.com",
+      "category": "Real Estate",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.propertyreach.com/privacy-rights",
+      "email": "compliance@propertyreach.com"
+    },
+    {
+      "name": "Propertyrec",
+      "domain": "propertyrec.com",
+      "category": "Real Estate",
+      "sensitivity": 4,
+      "optOutUrl": "https://dashboard.propertyrec.com/opt-out",
+      "email": "support@propertyrec.com"
+    },
+    {
+      "name": "PropertyRecord",
+      "domain": "propertyrecord.com",
+      "category": "Real Estate",
+      "sensitivity": 4,
+      "optOutUrl": "https://dashboard.propertyrecord.com/opt-out",
+      "email": "andy@Propertyrecord.com"
+    },
+    {
+      "name": "PropertyRecs",
+      "domain": "propertyrecs.com",
+      "category": "Real Estate",
+      "sensitivity": 4,
+      "optOutUrl": "https://dashboard.propertyrecs.com/opt-out",
+      "email": "privacy@propertyrecs.com"
+    },
+    {
+      "name": "Publicrecords",
+      "domain": "publicrecords.info",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://dashboard.publicrecords.info/opt-out",
+      "email": "support@publicrecords.info"
+    },
+    {
+      "name": "Publicrecords",
+      "domain": "publicrecords.us",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://dashboard.publicrecords.us/opt-out",
+      "email": "support@publicrecords.us"
+    },
+    {
+      "name": "RealtyHop",
+      "domain": "realtyhop.com",
+      "category": "Real Estate",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.realtyhop.com/resources/realtyhop-redaction-request-system/",
+      "email": "privacy-realtyhop@renthop.com"
+    },
+    {
+      "name": "Searchpublicrecords",
+      "domain": "searchpublicrecords.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.searchpublicrecords.com/help-center/privacy-requests",
+      "email": "support@searchpublicrecords.com"
+    },
+    {
+      "name": "Simple Contacts",
+      "domain": "simplecontacts.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.simplecontacts.com/opt-out",
+      "email": "support@simplecontacts.com"
+    },
+    {
+      "name": "Spectrum Mailing Lists",
+      "domain": "spectrummailinglists.com",
+      "category": "Marketing",
+      "sensitivity": 4,
+      "optOutUrl": "https://spectrummailinglists.com/privacy-statement/",
+      "email": "privacy@spectrumlists.com"
+    },
+    {
+      "name": "SpyDialer",
+      "domain": "spydialer.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://spydialer.com/Consumers/",
+      "email": "info@spydialer.com"
+    },
+    {
+      "name": "Telephonedirectories",
+      "domain": "telephonedirectories.us",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.telephonedirectories.us/Edit_Records",
+      "email": "support@telephonedirectories.us"
+    },
+    {
+      "name": "Thatsthem",
+      "domain": "thatsthem.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://thatsthem.com/optout",
+      "email": "optout@thatsthem.com"
+    },
+    {
+      "name": "Ufind.name",
+      "domain": "ufind.name",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://ufind.name/opt-out"
+    },
+    {
+      "name": "USA People Search",
+      "domain": "usa-people-search.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.usa-people-search.com/manage"
+    },
+    {
+      "name": "Usatrace.com",
+      "domain": "usatrace.com",
+      "category": "People Search",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.usatrace.com/your-privacy/",
+      "email": "research@usatrace.com"
+    },
+    {
+      "name": "YankeeGroup",
+      "domain": "yankeegroup.com",
+      "category": "Marketing",
+      "sensitivity": 4,
+      "optOutUrl": "https://www.yankeegroup.com/optout",
+      "email": "support@yankeegroup.com"
+    },
+    {
+      "name": "Accurate Append",
+      "domain": "accurateappend.com",
+      "category": "Marketing",
+      "sensitivity": 3,
+      "optOutUrl": "https://clients.accurateappend.com/Public/OptOut/Capture",
+      "email": "support@accurateappend.com"
+    },
+    {
+      "name": "Cadent.tv",
+      "domain": "cadent.com",
+      "category": "Marketing",
+      "sensitivity": 3,
+      "optOutUrl": "https://cadent.tv/your-privacy-choices/",
+      "email": "cmarcos@cadent.tv"
+    },
+    {
+      "name": "HudwayGlass",
+      "domain": "hudwayglass.com",
+      "category": "People Search",
+      "sensitivity": 3,
+      "optOutUrl": "https://hudwayglass.com/control/privacy",
+      "email": "removals-hudwayglass@hudwayglass.com"
+    },
+    {
+      "name": "Media Source Solutions",
+      "domain": "mediasourcesolutions.com",
+      "category": "Marketing",
+      "sensitivity": 3,
+      "optOutUrl": "https://unsubscribe.stirista.com/",
+      "email": "privacy@mediasourcesolutions.com"
+    },
+    {
+      "name": "Pop Acta",
+      "domain": "popacta.com",
+      "category": "Marketing",
+      "sensitivity": 3,
+      "optOutUrl": "https://optout.popacta.com/",
+      "email": "contact@popacta.com"
+    },
+    {
+      "name": "Public Libraries",
+      "domain": "publiclibraries.com",
+      "category": "People Search",
+      "sensitivity": 3,
+      "optOutUrl": "https://www.truthfinder.com/opt-out/v2/submit/",
+      "email": "netadmin@publiclibraries.com"
+    },
+    {
+      "name": "United States Phone Book",
+      "domain": "unitedstatesphonebook.com",
+      "category": "People Search",
+      "sensitivity": 3
+    },
+    {
+      "name": "Contacts411",
+      "domain": "contacts411.com",
+      "category": "People Search",
+      "sensitivity": 2,
+      "optOutUrl": "https://www.contacts411.com/opt-out",
+      "email": "optoutrequest@contacts411.com"
+    }
+  ]
+}

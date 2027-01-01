@@ -35,14 +35,19 @@ export function buildSearchUrl(
   return missing ? undefined : url;
 }
 
-/** A search engine query for the user's own browser. */
+/**
+ * A search engine query for the user's own browser. With domains, it only
+ * looks on those broker sites, for example ("Ada Lee" (site:a.com OR site:b.com)).
+ */
 export function engineSearchUrl(
   engineId: string,
   approved: Partial<Record<ProfileKey, string>>,
+  domains: string[] = [],
 ): string | undefined {
   const name = approved.full_name;
   if (!name) return undefined;
-  const words = [`"${name}"`, approved.city, approved.state].filter(Boolean).join(' ');
+  const sites = domains.length > 0 ? `(${domains.map((d) => `site:${d}`).join(' OR ')})` : '';
+  const words = [`"${name}"`, approved.city, approved.state, sites].filter(Boolean).join(' ');
   const q = encodeURIComponent(words);
   if (engineId === 'google') return `https://www.google.com/search?q=${q}`;
   if (engineId === 'bing') return `https://www.bing.com/search?q=${q}`;

@@ -1,7 +1,7 @@
 // The only messages the app window can send to the main process.
 // Every input is checked here, because the window is treated as untrusted.
 
-import { BrowserWindow, ipcMain, shell } from 'electron';
+import { BrowserWindow, clipboard, ipcMain, shell } from 'electron';
 import { randomUUID } from 'node:crypto';
 import { parseProfile, type ProfileKey } from '../profile/profile';
 import { SEARCH_ENGINES } from '../plan/engines';
@@ -20,6 +20,7 @@ import {
   type RawResult,
 } from '../search/results';
 import { isDue, judgeRecheck, type TrackedRequest, type TrackStatus } from '../tracker/tracker';
+import { findBroker, hostOf, searchGroups, type DirectoryBroker } from '../directory/directory';
 import { BrokerBrowser } from './broker-browser';
 import { sessionStore } from './session-store';
 import { trackerStore } from './tracker-store';
@@ -50,7 +51,9 @@ export interface SiteSearchSummary {
 
 export function registerIpc(
   recipes: Recipe[],
+  directory: DirectoryBroker[],
   mainWindow: () => BrowserWindow | undefined,
+  options: { recheckDays?: number } = {},
 ): BrokerBrowser {
   const browser = new BrokerBrowser();
   const recipeById = (id: string): Recipe | undefined => recipes.find((r) => r.id === id);
@@ -204,15 +207,81 @@ export function registerIpc(
     return { summary, listings: forWindow(storeListings(recipe.id, found)) };
   });
 
+  // When a site's check keeps looping in the app's window, search it in the
+  // user's own browser instead. The user can paste back any listing they find.
+  ipcMain.handle('search:external', async (_event, siteId: unknown) => {
+    const target = isString(siteId, 200) ? searchTarget(siteId) : undefined;
+    if (!target) return false;
+    await shell.openExternal(target.url);
+    return true;
+  });
+
   // Search engines block automated browsers, so they open in the user's own
-  // browser, with only the details approved in the search plan.
+  // browser, with only the details approved in the search plan. Each click
+  // searches the next group of people-search sites from the broker directory.
+  const ownDomains = recipes.map((r) => hostOf(r.website)).filter((d): d is string => !!d);
   ipcMain.handle('engine:open', async (_event, siteId: unknown) => {
     const search = sessionStore
       .get()
       .approved?.find((s) => s.siteId === siteId && s.kind === 'search-engine');
-    const url = search ? engineSearchUrl(search.siteId, search.sends) : undefined;
-    if (!url) return false;
+    if (!search) return undefined;
+    const groups = searchGroups(directory, ownDomains, search.sends.state);
+    const rounds = sessionStore.get().engineRounds ?? {};
+    const round = rounds[search.siteId] ?? 0;
+    const group = groups.length > 0 ? groups[round % groups.length] : [];
+    const url = engineSearchUrl(search.siteId, search.sends, group);
+    if (!url) return undefined;
     await shell.openExternal(url);
+    sessionStore.update({ engineRounds: { ...rounds, [search.siteId]: round + 1 } });
+    return { opened: (round % Math.max(groups.length, 1)) + 1, total: groups.length };
+  });
+
+  // The user pasted a link they found. If the app has a recipe for that site,
+  // it becomes a listing for removal. Otherwise, look it up in the directory.
+  ipcMain.handle('listing:add', (_event, link: unknown) => {
+    const { profile, listings } = sessionStore.get();
+    if (!profile || !isString(link, 2000) || !hostOf(link)) return { kind: 'invalid' };
+    const recipe = recipes.find((r) => isRecipeUrl(r, link.trim()));
+    if (recipe) {
+      const url = new URL(link.trim()).href;
+      if ((listings ?? []).some((l) => l.link === url)) {
+        return { kind: 'recipe', listings: forWindow(listings ?? []) };
+      }
+      const added = {
+        id: `${recipe.id}-added-${randomUUID()}`,
+        siteId: recipe.id,
+        siteName: recipe.name,
+        name: `${profile.first_name} ${profile.last_name}`,
+        ages: [],
+        cities: [],
+        relatives: [],
+        link: url,
+        match: { level: 'likely' as const, reasons: ['You added this link.'] },
+      };
+      const all = [added, ...(listings ?? [])];
+      sessionStore.update({ listings: all });
+      return { kind: 'recipe', listings: forWindow(all) };
+    }
+    const broker = findBroker(directory, link);
+    if (broker) {
+      return {
+        kind: 'directory',
+        broker: {
+          name: broker.name,
+          domain: broker.domain,
+          hasOptOut: !!broker.optOutUrl,
+          email: broker.email,
+        },
+      };
+    }
+    return { kind: 'unknown' };
+  });
+
+  // Opens a directory broker's opt-out page in the user's own browser.
+  ipcMain.handle('directory:open', async (_event, domain: unknown) => {
+    const broker = directory.find((b) => b.domain === domain);
+    if (!broker?.optOutUrl) return false;
+    await shell.openExternal(broker.optOutUrl);
     return true;
   });
 
@@ -296,6 +365,28 @@ export function registerIpc(
     };
   });
 
+  // When the form's check keeps looping in the app's window, open the form in
+  // the user's own browser. The user fills it with the Copy buttons.
+  ipcMain.handle('removal:external', async (_event, listingId: unknown) => {
+    const plan = isString(listingId, 200)
+      ? sessionStore.get().removalPlans?.[listingId]
+      : undefined;
+    if (!plan) return false;
+    await shell.openExternal(plan.formUrl);
+    return true;
+  });
+
+  // Copies one detail from a removal plan, so the user can paste it into the form.
+  ipcMain.handle('clipboard:copy', (_event, listingId: unknown, key: unknown) => {
+    const plan = isString(listingId, 200)
+      ? sessionStore.get().removalPlans?.[listingId]
+      : undefined;
+    const field = plan?.fields.find((f) => f.key === key);
+    if (!field) return false;
+    clipboard.writeText(field.shown);
+    return true;
+  });
+
   const newRequest = (plan: RemovalPlan): TrackedRequest => ({
     id: randomUUID(),
     siteId: plan.siteId,
@@ -346,7 +437,7 @@ export function registerIpc(
     on: trackerStore.isOn(),
     available: trackerStore.available(),
     requests: allRequests(),
-    due: allRequests().filter((r) => isDue(r, new Date())).length,
+    due: allRequests().filter((r) => isDue(r, new Date(), options.recheckDays)).length,
   }));
 
   ipcMain.handle('tracker:turn-on', () => {

@@ -14,6 +14,7 @@ files:
   - '!dist/src/automation/**'
   - recipes/brokers/**
   - recipes/schema/**
+  - recipes/directory.json
   - LICENSE
 
 asar: true

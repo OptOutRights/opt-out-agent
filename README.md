@@ -3,7 +3,7 @@ A free, open-source AI agent that helps you find and remove your personal inform
 
 ## Status
 
-Early development. The full version 1 path works for two brokers (USPhonebook and PeopleSearchNow, recipes still drafts): search plan → search in a hidden app window → match review → removal plan with disclosure warnings → the app fills and sends the opt-out form after approval → confirmation link → opt-in encrypted tracking with re-checks → end-of-session wipe. Search engines open in the user's own browser, because they block automated searches. If a broker shows a check such as "Verify you are human", the app opens it in a window for the user to complete, then reads the results. Run `npm run test:e2e` to drive the whole path against a pretend broker on your computer. Features are tracked in the [v1 issues](https://github.com/OptOutRights/opt-out-agent/issues). See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design and [`recipes/`](recipes/) for the broker recipe format.
+Early development. The full version 1 path works for two brokers (USPhonebook and PeopleSearchNow, recipes still drafts): search plan → search in a hidden app window → match review → removal plan with disclosure warnings → the app fills and sends the opt-out form after approval → confirmation link → opt-in encrypted tracking with re-checks → end-of-session wipe. Search engines open in the user's own browser, because they block automated searches; each click searches only people-search sites from the [broker directory](https://github.com/OptOutRights/broker-directory), 10 at a time. If a broker shows a check such as "Verify you are human", the app opens it in a window for the user to complete. If the check keeps looping there, the user can search or fill the form in their own browser instead, with Copy buttons for each approved detail. Links the user finds themselves can be pasted into the app: it adds them for removal if it has a recipe for that site, or shows the broker's opt-out page from the directory. Run `npm run test:e2e` to drive the whole path against a pretend broker on your computer. Features are tracked in the [v1 issues](https://github.com/OptOutRights/opt-out-agent/issues). See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design and [`recipes/`](recipes/) for the broker recipe format.
 
 ## Download and install
 
@@ -39,6 +39,9 @@ npm start                         # builds the app and opens its window
 | `npm run format` | Format the code with Prettier (`format:check` only checks) |
 | `npm run typecheck` | Check TypeScript types |
 | `npm run validate:recipes` | Check every file in `recipes/brokers/` against the recipe schema |
+| `node scripts/import-directory.mjs <brokers.csv>` | Rebuild `recipes/directory.json` from the [broker directory](https://github.com/OptOutRights/broker-directory) (CC BY 4.0, Opt Out Rights Foundation) |
+| `npm run test:human` | Go through every screen like a person (finds buttons by their words, types, takes a screenshot per step), against pretend brokers. Report in `e2e-report/report.md`. Slower: `HUMAN_PAUSE=1500 npm run test:human` |
+| `npm run test:journeys` | 22 short journeys that try the other buttons, boxes and combinations (empty or wrong details, Back, unticking, no results, "Not me", pasted links, check windows, guided recipes, failed forms, re-check results, no secure storage, quitting). Report in `e2e-report/journeys.md` |
 | `npm run test:e2e` | Drive the whole app against a pretend broker on your computer |
 | `npm run dist:mac` / `npm run dist:win` | Build the installers into `out/` (a Mac can only build Mac installers; Windows, only Windows ones) |
 

@@ -187,18 +187,82 @@ function renderResults(outcome: SearchOutcome): void {
       'div',
       { className: 'callout' },
       el('p', {
-        text: 'Search engines block automated searches, so they open in your own browser with the details you approved. Look for broker pages about you, and tell us about any broker the app does not cover yet.',
+        text: 'Search engines block automated searches, so they open in your own browser. Each click searches only people-search sites from the Opt Out Rights broker directory, 10 sites at a time, for the details you approved. If you find a page about you, copy its link and paste it in the box below.',
       }),
     );
     for (const engine of outcome.engines) {
-      const button = el('button', { text: `Open ${engine.name} in my browser` });
+      const button = el('button', { text: `Search 10 broker sites on ${engine.name}` });
       button.type = 'button';
-      button.addEventListener('click', () => void window.optOut.openEngine(engine.siteId));
+      button.addEventListener('click', async () => {
+        const result = await window.optOut.openEngine(engine.siteId);
+        if (result && result.total > 0) {
+          const next = (result.opened % result.total) + 1;
+          button.textContent = `Search the next 10 on ${engine.name} (group ${next} of ${result.total})`;
+        }
+      });
       box.append(button);
     }
     $('engine-list').append(box);
   }
+  renderAddLink();
   renderListings(outcome.listings);
+}
+
+// A box for links the user found themselves: in their own browser, or on a
+// search engine. The app says what it can do with each one.
+function renderAddLink(): void {
+  const input = el('input');
+  input.type = 'url';
+  input.className = 'wide';
+  input.placeholder = 'https://www.example.com/your-listing';
+  input.setAttribute('aria-label', 'Link to a page about you');
+  const add = el('button', { text: 'Check this link' });
+  add.type = 'button';
+  const answer = el('div', { className: 'answer' });
+  answer.setAttribute('role', 'status');
+  add.addEventListener('click', async () => {
+    const result = await window.optOut.addListing(input.value);
+    answer.replaceChildren();
+    if (result.kind === 'invalid') {
+      answer.append(
+        el('p', { className: 'error', text: 'Paste a full link that starts with https://' }),
+      );
+    } else if (result.kind === 'recipe') {
+      input.value = '';
+      answer.append(
+        el('p', { text: 'Added below as "That\'s me". The app can remove it for you.' }),
+      );
+      renderListings(result.listings);
+    } else if (result.kind === 'directory') {
+      const { broker } = result;
+      answer.append(
+        el('p', {
+          text: `${broker.name} is in the broker directory, but the app can't remove listings there automatically yet.`,
+        }),
+      );
+      if (broker.hasOptOut) {
+        const open = el('button', { text: `Open ${broker.name}'s opt-out page in my browser` });
+        open.type = 'button';
+        open.addEventListener('click', () => void window.optOut.openDirectoryOptOut(broker.domain));
+        answer.append(open);
+      }
+      if (broker.email) {
+        answer.append(el('p', { className: 'muted', text: `Privacy email: ${broker.email}` }));
+      }
+    } else {
+      answer.append(
+        el('p', {
+          text: "This site isn't in the broker directory yet. Please tell Opt Out Rights about it, so it can be added.",
+        }),
+      );
+    }
+  });
+  $('add-link').replaceChildren(
+    el('h3', { text: 'Found a page about you yourself?' }),
+    el('p', { className: 'muted', text: 'Paste its link. Nothing is sent to the site.' }),
+    el('div', { className: 'row' }, input, add),
+    answer,
+  );
 }
 
 // One line per site. If a site showed a check, offer to open it in a window
@@ -228,6 +292,17 @@ function renderSiteSummary(site: SiteSummary): HTMLElement {
       renderListings(result.listings);
     });
     li.append(document.createTextNode(' '), button);
+  }
+  if (site.outcome === 'blocked') {
+    const own = el('button', { text: 'Search in my own browser instead' });
+    own.type = 'button';
+    const hint = el('p', { className: 'muted', text: '' });
+    own.addEventListener('click', async () => {
+      if (await window.optOut.searchExternal(site.siteId)) {
+        hint.textContent = `If the check keeps coming back in the app, use your own browser. If you find yourself on ${site.name}, copy the page's link and paste it in the box below.`;
+      }
+    });
+    li.append(document.createTextNode(' '), own, hint);
   }
   return li;
 }
@@ -267,6 +342,9 @@ function renderListing(listing: Listing): HTMLElement {
   }
   if (listing.relatives.length > 0) {
     facts.append(el('li', { text: `Related people: ${listing.relatives.slice(0, 4).join(', ')}` }));
+  }
+  if (listing.link && listing.cities.length === 0) {
+    facts.append(el('li', { text: `Page: ${listing.link}` }));
   }
   for (const reason of listing.match.reasons)
     facts.append(el('li', { className: 'muted', text: reason }));
@@ -394,7 +472,55 @@ function renderRemoval(plan: RemovalPlan): HTMLElement {
     showConfirmation(after, request);
   });
 
-  card.append(el('div', { className: 'actions' }, send, finished), status, after);
+  // If the form's check keeps looping in the app's window, the user can fill
+  // the form in their own browser, with a Copy button for each detail.
+  const own = el('button', { text: 'Use my own browser instead' });
+  own.type = 'button';
+  const copyPanel = el('div', { className: 'copy-panel' });
+  own.addEventListener('click', async () => {
+    const approved = new Set(
+      [...card.querySelectorAll<HTMLInputElement>('.approve-box')]
+        .filter((box) => box.checked)
+        .map((box) => box.dataset.key ?? ''),
+    );
+    const missing = plan.fields.filter(
+      (f) => f.needsApproval && f.required && !approved.has(f.key),
+    );
+    if (missing.length > 0) {
+      status.textContent = `This form requires: ${missing.map((f) => f.label).join(', ')}. Tick to approve, or skip this broker.`;
+      status.className = 'status error';
+      return;
+    }
+    if (!(await window.optOut.openFormExternal(plan.listingId))) return;
+    const list = el('ul', { className: 'details' });
+    for (const field of plan.fields.filter((f) => !f.needsApproval || approved.has(f.key))) {
+      const copy = el('button', { text: 'Copy' });
+      copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        if (await window.optOut.copyField(plan.listingId, field.key)) copy.textContent = 'Copied';
+      });
+      list.append(
+        el(
+          'li',
+          {},
+          el('span', { text: `${field.label}: ` }),
+          el('strong', { text: field.shown }),
+          document.createTextNode(' '),
+          copy,
+        ),
+      );
+    }
+    copyPanel.replaceChildren(
+      el('p', {
+        text: `The form opened in your browser. Complete any check there, then copy each detail into the form. Leave other boxes empty. When ${plan.siteName} accepts the request, press I've finished.`,
+      }),
+      list,
+    );
+    finished.hidden = false;
+    status.textContent = '';
+  });
+
+  card.append(el('div', { className: 'actions' }, send, own, finished), status, copyPanel, after);
   return card;
 }
 
