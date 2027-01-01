@@ -1,0 +1,44 @@
+# Builds the installers people download: a .dmg for Mac and an .exe for Windows.
+# Run with: npm run dist
+appId: org.optoutrights.optoutagent
+productName: Opt-Out Agent
+copyright: Copyright © Opt Out Rights Foundation
+
+directories:
+  output: out
+
+# Only what the app needs at runtime. No tests, sources, dev tools or Playwright.
+files:
+  - package.json
+  - dist/src/**
+  - '!dist/src/automation/**'
+  - recipes/brokers/**
+  - recipes/schema/**
+  - LICENSE
+
+asar: true
+
+mac:
+  category: public.app-category.utilities
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+  # Unsigned until the project decides on an Apple Developer account (see #15).
+  identity: null
+
+dmg:
+  artifactName: Opt-Out-Agent-${version}-mac-${arch}.${ext}
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: Opt-Out-Agent-${version}-windows-setup.${ext}
+
+# Never publish from a local build. The release workflow uploads the files itself.
+publish: null
