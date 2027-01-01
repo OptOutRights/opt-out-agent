@@ -20,7 +20,9 @@
     "test:e2e": "install-electron && npm run build && node e2e/run.mjs",
     "dist": "npm run build && electron-builder",
     "dist:mac": "npm run build && electron-builder --mac",
-    "dist:win": "npm run build && electron-builder --win"
+    "dist:win": "npm run build && electron-builder --win",
+    "test:human": "install-electron && npm run build && node e2e/human.mjs",
+    "test:journeys": "install-electron && npm run build && node e2e/journeys.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

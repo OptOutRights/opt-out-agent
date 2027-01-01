@@ -6,7 +6,8 @@ import http from 'node:http';
 const page = (body) => `<!doctype html><html><body>${body}</body></html>`;
 
 export function startFakeBroker() {
-  const state = { removed: false, forms: [] };
+  // listingCode: the status the listing page answers with, for re-check tests.
+  const state = { removed: false, forms: [], listingCode: 200 };
   const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
     let body = '';
@@ -27,7 +28,15 @@ export function startFakeBroker() {
         );
       }
       if (url.pathname.startsWith('/search/')) return send(404, '<h1>0 Records Found</h1>');
+      // A broker whose bot check never lets the app through.
+      if (url.pathname.startsWith('/checked/')) {
+        res.writeHead(403, { 'content-type': 'text/html' });
+        return res.end(
+          '<!doctype html><html><head><title>Just a moment...</title></head><body>Verify you are human</body></html>',
+        );
+      }
       if (url.pathname === '/listing/ada-lee-1') {
+        if (state.listingCode !== 200) return send(state.listingCode, 'Server error');
         return state.removed ? send(404, 'Not found') : send(200, '<h1>Ada M Lee, Age 34</h1>');
       }
       if (url.pathname === '/optout' && req.method === 'GET') {
@@ -39,6 +48,18 @@ export function startFakeBroker() {
           <button type="submit">Next</button></form>`,
         );
       }
+      // A form with an extra, optional City box, and a form page that fails.
+      if (url.pathname === '/optout2' && req.method === 'GET') {
+        return send(
+          200,
+          `<form method="post" action="/optout/next">
+          <input id="firstName" name="f"><input id="lastName" name="l"><input id="email" name="e" type="email">
+          <input id="city" name="c">
+          <select id="state" name="s"><option value="">Choose</option><option value="CA">California</option></select>
+          <button type="submit">Next</button></form>`,
+        );
+      }
+      if (url.pathname === '/broken-form') return send(500, 'Server error');
       if (url.pathname === '/optout/next' && req.method === 'POST') {
         state.forms.push(Object.fromEntries(new URLSearchParams(body)));
         return send(200, '<h1>Your request has been received</h1>');
@@ -89,4 +110,31 @@ removal:
     - { selector: "#lastName", value: last_name, type: text, required: true, disclosure: listing }
     - { selector: "#email", value: email, type: email, required: true, disclosure: extra }
     - { selector: "#state", value: state, type: select, required: true, disclosure: listing }
+`;
+
+// A second pretend broker that always shows a bot check.
+export const checkRecipe = (port) => `schema_version: 1
+id: checkbroker
+name: Check Broker
+website: http://127.0.0.1:${port}
+covers: ["127.0.0.1"]
+region: [US]
+automation: full
+status: draft
+last_verified: 2026-12-31
+search:
+  method: url-template
+  url: "http://127.0.0.1:${port}/checked/{first_name}-{last_name}"
+  sends: [first_name, last_name]
+  result_fields:
+    item: "div.card"
+    name: "h3.nm"
+removal:
+  method: web-form
+  entry_url: http://127.0.0.1:${port}/optout
+  submit: "button[type='submit']"
+  captcha: sometimes
+  confirmation: email-link
+  fields:
+    - { selector: "#firstName", value: first_name, type: text, required: true, disclosure: listing }
 `;
