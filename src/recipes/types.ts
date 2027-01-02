@@ -14,6 +14,8 @@ export interface ResultFields {
   relatives?: string;
   phones?: string;
   link?: string;
+  /** Attribute holding the listing address, if not href. */
+  link_attr?: string;
 }
 
 /** Details a form field can ask for. Some aren't in the profile (yet). */

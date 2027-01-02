@@ -116,13 +116,19 @@ export class BrokerBrowser {
   }
 
   /** Waits until a selector exists on the page, up to the given time. */
-  async waitFor(win: BrowserWindow, selector: string, ms = 15_000): Promise<boolean> {
+  async waitFor(
+    win: BrowserWindow,
+    selector: string,
+    ms = 15_000,
+    enabled = false,
+  ): Promise<boolean> {
     const end = Date.now() + ms;
+    const sel = JSON.stringify(selector);
+    const check = enabled
+      ? `(() => { const el = document.querySelector(${sel}); return !!el && !el.disabled; })()`
+      : `!!document.querySelector(${sel})`;
     while (Date.now() < end) {
-      const found = await this.run<boolean>(
-        win,
-        `!!document.querySelector(${JSON.stringify(selector)})`,
-      );
+      const found = await this.run<boolean>(win, check);
       if (found) return true;
       await new Promise((r) => setTimeout(r, 500));
     }

@@ -1,0 +1,76 @@
+# USA People Search: same opt-out platform as USPhonebook and SmartBackgroundChecks.
+# Checked on 2027-01-01 in a plain app window (Electron, no automation tools,
+# no disguise), one visit each, with the generic name "John Smith".
+schema_version: 1
+id: usapeoplesearch
+name: USA People Search
+website: https://www.usa-people-search.com
+covers:
+  - 'usa-people-search.com'
+region: [US]
+automation: full
+status: draft
+last_verified: 2027-01-01
+
+search:
+  method: url-template
+  url: 'https://www.usa-people-search.com/name/{first_name}-{last_name}'
+  sends: [first_name, last_name]
+  result_fields:
+    item: 'div.people-list > div.card'
+    name: 'h3.card-title'
+    age: 'span.person-age'
+    city: 'p.card-text:not(.max-lines-1)'
+    relatives: 'a.dotted-href'
+    link: 'a.link-to-details'
+  notes:
+    - "A made-up name redirected to the site's name directory with no result cards, so zero cards means no results."
+    - 'The name goes into the URL in lower case with a hyphen, for example /name/john-smith. A URL with the state added did not load, so only the name is sent.'
+    - "Each card shows the name with 'Age 56', 'Lives in', 'Used to live', 'AKA' and 'Related to'. The page also has advertising widgets from a paid search site; the app reads only the result cards."
+    - 'Listing pages have URLs like /<name>/<long ID>.'
+
+removal:
+  method: web-form
+  entry_url: https://www.usa-people-search.com/manage
+  form_url: https://privacy.usa-people-search.com/optout
+  captcha: sometimes
+  captcha_provider: Cloudflare Turnstile
+  confirmation: unknown
+  fields:
+    - selector: '#firstName'
+      value: first_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: '#lastName'
+      value: last_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: '#email'
+      value: email
+      type: email
+      required: true
+      disclosure: extra
+      notes: 'A masked email address is recommended.'
+    - selector: '#state'
+      value: state
+      type: select
+      required: true
+      disclosure: listing
+      notes: 'Two-letter state code, current state of residence. If it differs from the state on the listing, it is an extra disclosure.'
+  submit: "button[type='submit']"
+  manual_steps:
+    - 'Open the USA People Search opt-out page.'
+    - "Keep 'The person whose information is being opted out', enter your first and last name, an email (a masked one is recommended) and your current state."
+    - "Click 'Next' and follow the remaining steps, then open the link in any confirmation email."
+  notes:
+    - "The opt-out link (/manage) redirects to privacy.usa-people-search.com/optout. The form is the same as USPhonebook's (requestType, firstName, middleName, lastName, email, state), and posts to /optout/next."
+    - 'The page loads a Cloudflare Turnstile widget. It did not block the page on 2027-01-01, but it may ask for a check, as it did on USPhonebook.'
+    - "The steps after 'Next' and what confirms the request still need a volunteer test."
+
+sources:
+  - url: https://www.usa-people-search.com/manage
+    checked: 2027-01-01
+  - url: https://www.usa-people-search.com/name/john-smith
+    checked: 2027-01-01

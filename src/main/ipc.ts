@@ -329,8 +329,6 @@ export function registerIpc(
       return { state: 'needs-you', message: 'Follow the steps below in the window that opened.' };
     }
 
-    for (const step of recipe.removal.before_form ?? [])
-      await browser.run(win, clickScript(step.selector));
     const first = fields[0];
     if (first && !(await browser.waitFor(win, first.selector))) {
       return {
@@ -339,6 +337,8 @@ export function registerIpc(
           "The form didn't appear. If the window shows a check such as 'Verify you are human', complete it, then press Try again.",
       };
     }
+    for (const step of recipe.removal.before_form ?? [])
+      await browser.run(win, clickScript(step.selector));
     const report = await browser.run<FillReport>(win, fillScript(fields));
     if (!report || report.missing.length > 0) {
       return {
@@ -346,7 +346,16 @@ export function registerIpc(
         message: `The app couldn't fill: ${report?.missing.join(', ') ?? 'the form'}. Finish it in the window.`,
       };
     }
-    await browser.run(win, clickScript(recipe.removal.submit ?? 'button[type=submit]'));
+    // Some forms keep the send button greyed out until a check finishes by itself.
+    const submit = recipe.removal.submit ?? 'button[type=submit]';
+    if (!(await browser.waitFor(win, submit, 20_000, true))) {
+      return {
+        state: 'needs-you',
+        message:
+          "The form is filled in, but its send button isn't ready. If the window shows a check, complete it, then press Try again.",
+      };
+    }
+    await browser.run(win, clickScript(submit));
     await new Promise((r) => setTimeout(r, 3000));
 
     const success = recipe.removal.success_text?.length

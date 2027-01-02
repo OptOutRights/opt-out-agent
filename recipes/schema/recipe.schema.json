@@ -5,7 +5,19 @@
   "description": "Instructions for searching one data broker (or a group of brokers that share one opt-out form) and submitting a removal request. Recipes never contain personal data.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "id", "name", "website", "covers", "region", "automation", "status", "last_verified", "search", "removal"],
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "website",
+    "covers",
+    "region",
+    "automation",
+    "status",
+    "last_verified",
+    "search",
+    "removal"
+  ],
   "properties": {
     "schema_version": { "const": 1 },
     "id": {
@@ -62,7 +74,18 @@
   "$defs": {
     "profileKey": {
       "description": "A detail from the user's profile, or from a listing the app found. The app fills these in at run time; recipes only name them.",
-      "enum": ["first_name", "middle_name", "last_name", "full_name", "city", "state", "age", "email", "phone", "listing_url"]
+      "enum": [
+        "first_name",
+        "middle_name",
+        "last_name",
+        "full_name",
+        "city",
+        "state",
+        "age",
+        "email",
+        "phone",
+        "listing_url"
+      ]
     },
     "disclosure": {
       "description": "Whether the broker normally already shows this detail on its public listing. listing: usually shown (the app still compares it with the listing it found). extra: not normally shown, so the app always flags it for the user to approve. unknown: not yet checked, so the app treats it as extra.",
@@ -77,7 +100,10 @@
           "description": "url-template: open a search URL built from profile details. form: fill a search form. none: the broker's listings cannot be searched without paying or an account, so the app goes straight to removal. manual: the user searches in a visible window.",
           "enum": ["url-template", "form", "none", "manual"]
         },
-        "url": { "type": "string", "description": "Search URL. In url-template, profile keys appear in braces, for example {first_name}." },
+        "url": {
+          "type": "string",
+          "description": "Search URL. In url-template, profile keys appear in braces, for example {first_name}."
+        },
         "sends": {
           "description": "Every detail the search sends to the broker. Shown to the user in the search plan before anything runs.",
           "type": "array",
@@ -85,8 +111,14 @@
           "uniqueItems": true
         },
         "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
-        "submit": { "type": "string", "description": "CSS selector of the search button (form method)." },
-        "listing_pattern": { "type": "string", "description": "Text that appears in the URL of a person's listing page." },
+        "submit": {
+          "type": "string",
+          "description": "CSS selector of the search button (form method)."
+        },
+        "listing_pattern": {
+          "type": "string",
+          "description": "Text that appears in the URL of a person's listing page."
+        },
         "not_found_text": { "type": "array", "items": { "type": "string" } },
         "result_fields": {
           "description": "CSS selectors for the details each search result shows. Used by the matcher and by the disclosure check.",
@@ -100,14 +132,24 @@
             "state": { "type": "string" },
             "relatives": { "type": "string" },
             "phones": { "type": "string" },
-            "link": { "type": "string" }
+            "link": { "type": "string" },
+            "link_attr": {
+              "type": "string",
+              "description": "The attribute of the link element that holds the listing's own address, if not href (for example data-perma-link)."
+            }
           }
         },
         "notes": { "type": "array", "items": { "type": "string" } }
       },
       "allOf": [
-        { "if": { "properties": { "method": { "const": "url-template" } } }, "then": { "required": ["url", "sends"] } },
-        { "if": { "properties": { "method": { "const": "form" } } }, "then": { "required": ["url", "sends", "fields", "submit"] } }
+        {
+          "if": { "properties": { "method": { "const": "url-template" } } },
+          "then": { "required": ["url", "sends"] }
+        },
+        {
+          "if": { "properties": { "method": { "const": "form" } } },
+          "then": { "required": ["url", "sends", "fields", "submit"] }
+        }
       ]
     },
     "field": {
@@ -133,8 +175,16 @@
       "required": ["method", "entry_url"],
       "properties": {
         "method": { "enum": ["web-form", "email", "manual"] },
-        "entry_url": { "type": "string", "format": "uri", "description": "The opt-out link listed in the broker directory." },
-        "form_url": { "type": "string", "format": "uri", "description": "The page that actually holds the form, if different from entry_url." },
+        "entry_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The opt-out link listed in the broker directory."
+        },
+        "form_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "The page that actually holds the form, if different from entry_url."
+        },
         "before_form": {
           "description": "Steps to run before filling the form, such as closing a cookie banner.",
           "type": "array",
@@ -170,8 +220,14 @@
         "notes": { "type": "array", "items": { "type": "string" } }
       },
       "allOf": [
-        { "if": { "properties": { "method": { "const": "web-form" } } }, "then": { "required": ["fields", "submit", "captcha", "confirmation"] } },
-        { "if": { "properties": { "method": { "const": "manual" } } }, "then": { "required": ["manual_steps"] } }
+        {
+          "if": { "properties": { "method": { "const": "web-form" } } },
+          "then": { "required": ["fields", "submit", "captcha", "confirmation"] }
+        },
+        {
+          "if": { "properties": { "method": { "const": "manual" } } },
+          "then": { "required": ["manual_steps"] }
+        }
       ]
     },
     "emailFallback": {
