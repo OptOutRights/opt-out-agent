@@ -1,0 +1,76 @@
+# SmartBackgroundChecks: same opt-out platform as USPhonebook and USA People Search.
+# Checked on 2027-01-01 in a plain app window (Electron, no automation tools,
+# no disguise), one visit each, with the generic name "John Smith".
+schema_version: 1
+id: smartbackgroundchecks
+name: SmartBackgroundChecks
+website: https://www.smartbackgroundchecks.com
+covers:
+  - 'smartbackgroundchecks.com'
+region: [US]
+automation: full
+status: draft
+last_verified: 2027-01-01
+
+search:
+  method: url-template
+  url: 'https://www.smartbackgroundchecks.com/people/{first_name}-{last_name}'
+  sends: [first_name, last_name]
+  result_fields:
+    item: 'div.card-block'
+    name: 'a.name-list-title'
+    age: 'span.h2SubTitle'
+    city: 'span.h2SubTitle'
+    relatives: 'a.link-underline'
+    link: 'a.name-list-title'
+  notes:
+    - "Warning: on 2027-01-01 the first search loaded fine, but a second search a few minutes later showed Cloudflare's 'Performing security verification' page (HTTP 403), as PeopleSearchNow did. The app then reports that the site showed a check. This broker may only work for occasional searches."
+    - 'The name goes into the URL in lower case with a hyphen, for example /people/john-smith. Adding a state to the URL did not narrow the results, so only the name is sent.'
+    - "Each card shows the name, then 'Age 41 - Houston, TX', 'Used to live in', and 'Related to'. Some cards are for people who are only 'Also known as' the searched name, so the matcher's name check matters."
+    - 'Listing pages have URLs like /people/<name>/<long ID>.'
+
+removal:
+  method: web-form
+  entry_url: https://www.smartbackgroundchecks.com/optout
+  form_url: https://privacy.smartbackgroundchecks.com/optout
+  captcha: sometimes
+  captcha_provider: Cloudflare Turnstile
+  confirmation: unknown
+  fields:
+    - selector: '#firstName'
+      value: first_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: '#lastName'
+      value: last_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: '#email'
+      value: email
+      type: email
+      required: true
+      disclosure: extra
+      notes: 'A masked email address is recommended.'
+    - selector: '#state'
+      value: state
+      type: select
+      required: true
+      disclosure: listing
+      notes: 'Two-letter state code, current state of residence. If it differs from the state on the listing, it is an extra disclosure.'
+  submit: "button[type='submit']"
+  manual_steps:
+    - 'Open the SmartBackgroundChecks opt-out page.'
+    - "Keep 'The person whose information is being opted out', enter your first and last name, an email (a masked one is recommended) and your current state."
+    - "Click 'Next' and follow the remaining steps, then open the link in any confirmation email."
+  notes:
+    - "The opt-out link redirects to privacy.smartbackgroundchecks.com/optout. The form is the same as USPhonebook's (requestType, firstName, middleName, lastName, email, state), and posts to /optout/next."
+    - 'The page loads a Cloudflare Turnstile widget. It did not block the page on 2027-01-01, but it may ask for a check, as it did on USPhonebook.'
+    - "The steps after 'Next' and what confirms the request still need a volunteer test."
+
+sources:
+  - url: https://www.smartbackgroundchecks.com/optout
+    checked: 2027-01-01
+  - url: https://www.smartbackgroundchecks.com/people/john-smith
+    checked: 2027-01-01

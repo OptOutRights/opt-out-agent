@@ -1,0 +1,65 @@
+# AllPeople: a directory of business professionals (US and Canada).
+# Checked on 2027-01-01 in a plain app window (Electron, no automation tools,
+# no disguise), one visit each, with the generic name "John Smith".
+schema_version: 1
+id: allpeople
+name: AllPeople
+website: https://allpeople.com
+covers:
+  - 'allpeople.com'
+  - 'allpeople.info'
+region: [US, CA]
+automation: full
+status: draft
+last_verified: 2027-01-01
+
+search:
+  method: url-template
+  url: 'https://allpeople.com/search?ss={first_name}+{last_name}'
+  sends: [first_name, last_name]
+  not_found_text:
+    - 'Could not find any results for this search'
+  result_fields:
+    item: "section[class*='__card'] div[class*='__rev']"
+    name: "div[class*='__name'] a"
+    city: "div[class*='__location']"
+    link: "div[class*='__name'] a"
+  notes:
+    - "A made-up name showed 'Could not find any results for this search.'"
+    - "A search for a common name returned 32 cards, each with a name, job title and employer, and 'City, State | Country'. It lists work details, not home addresses, ages or relatives."
+    - "The page's class names carry a build code (for example search-module__aW2gmW__rev), so the recipe matches only their stable ends (__card, __rev, __name, __location)."
+    - 'Listing pages have URLs like /john+smith_<company>-us.'
+
+removal:
+  method: web-form
+  entry_url: https://allpeople.info/removal
+  captcha: sometimes
+  captcha_provider: Cloudflare Turnstile
+  confirmation: record-selection
+  before_form:
+    - action: click-if-present
+      selector: "form[class*='removal'] input[name='agreement']"
+      why: "The box says 'I agree that I am the subject of the record I am requesting to be removed'. The user's approval of the removal plan covers this statement."
+  fields:
+    - selector: "form[class*='removal'] input[name='email']"
+      value: email
+      type: email
+      required: true
+      disclosure: extra
+      notes: 'A masked email address is recommended. AllPeople sends the confirmation link here.'
+  submit: "form[class*='removal'] button[type='submit']"
+  manual_steps:
+    - 'Open the AllPeople removal page.'
+    - "Enter an email (a masked one is recommended), tick 'I agree that I am the subject of the record' and click 'Begin Removal Process'."
+    - "Search for your record, click 'Remove', then open the link in the email AllPeople sends."
+  notes:
+    - "The page says: agree to the terms, click 'Begin Removal Process', search for your record, click 'Remove', then confirm with the link emailed to you. Removal can take up to 72 hours."
+    - 'The form has a Cloudflare Turnstile widget. On 2027-01-01 it completed by itself in the plain app window, with no box to tick.'
+    - "The 'Begin Removal Process' button stays disabled until the box is ticked and the Turnstile widget has finished."
+    - 'After step 1, choosing the record is done in the same window; the app does not automate that step yet.'
+
+sources:
+  - url: https://allpeople.info/removal
+    checked: 2027-01-01
+  - url: https://allpeople.com/search?ss=john+smith
+    checked: 2027-01-01

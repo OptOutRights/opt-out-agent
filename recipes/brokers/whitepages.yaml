@@ -1,0 +1,60 @@
+# Whitepages: one of the largest US people-search sites.
+# Checked on 2027-01-01 in a plain app window (Electron, no automation tools,
+# no disguise), one visit each, with the generic name "John Smith".
+schema_version: 1
+id: whitepages
+name: Whitepages
+website: https://www.whitepages.com
+covers:
+  - 'whitepages.com'
+region: [US]
+automation: full
+status: draft
+last_verified: 2027-01-01
+
+search:
+  method: url-template
+  url: 'https://www.whitepages.com/name/{first_name}-{last_name}'
+  sends: [first_name, last_name]
+  not_found_text:
+    - "didn't find any results for"
+  result_fields:
+    item: 'li.serp-card'
+    name: 'a.name-link-text'
+    city: 'dd.person-location-city, dd.locations-list li.serp-val'
+    relatives: 'dd.family-list li.serp-val'
+    link: 'a.name-link-text'
+  notes:
+    - "A made-up name showed 'Sorry, we didn't find any results for ...'."
+    - 'The name goes into the URL with a hyphen, for example /name/john-smith (Whitepages capitalises it itself).'
+    - "A search in California returned 25 cards with the name, an age range such as '40s', city, past addresses and 'Related To'. The age is a range, so the matcher doesn't use it."
+    - 'Listing pages have URLs like /name/<Name>/<City-ST>/<ID>. The opt-out form asks for this link.'
+
+removal:
+  method: web-form
+  entry_url: https://www.whitepages.com/suppression-requests
+  captcha: sometimes
+  captcha_provider: Cloudflare Turnstile
+  confirmation: unknown
+  fields:
+    - selector: '#suppression-requests-person-url'
+      value: listing_url
+      type: text
+      required: true
+      disclosure: listing
+      notes: 'The link of the listing the user confirmed.'
+  submit: "button.btn--large[type='submit']"
+  manual_steps:
+    - 'Open the Whitepages suppression request page.'
+    - "Paste the link of your Whitepages listing into 'Copy and paste the URL of your profile' and click 'Next'."
+    - 'Whitepages then asks to confirm by phone. Decide whether you are comfortable giving a phone number; it may not already be on your listing.'
+  notes:
+    - "Step 1 is one box for the listing link, then 'Next'."
+    - 'Whitepages is known to confirm removals with an automated phone call and a code. That step would share a phone number, which is an extra disclosure, so the app stops after step 1 and the user decides. Not yet confirmed by a volunteer test.'
+    - 'The page loads a Cloudflare Turnstile widget. It did not block the page on 2027-01-01.'
+
+sources:
+  - url: https://www.whitepages.com/suppression-requests
+    checked: 2027-01-01
+  - url: https://www.whitepages.com/name/john-smith/ca
+    checked: 2027-01-01

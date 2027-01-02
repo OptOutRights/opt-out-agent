@@ -31,7 +31,7 @@ export function extractionScript(fields: ResultFields): string {
   const all = (root, sel) => sel ? [...root.querySelectorAll(sel)].map(text).filter(Boolean) : [];
   return [...document.querySelectorAll(f.item)].slice(0, 100).map((item) => {
     const linkEl = f.link ? item.querySelector(f.link) : null;
-    const href = linkEl ? linkEl.getAttribute('href') : null;
+    const href = linkEl ? linkEl.getAttribute(f.link_attr || 'href') : null;
     return {
       name: f.name ? text(item.querySelector(f.name)) : text(item).slice(0, 80),
       ages: all(item, f.age),

@@ -42,4 +42,23 @@ describe('matching', () => {
     };
     expect(matchResult(old, result('Jose Nunez, Age 81')).level).toBe('likely');
   });
+
+  it('reads places shown with labels, ages or as lists', () => {
+    for (const shown of [
+      'Lives in: Oakland CA',
+      'Age 34 - Oakland, CA',
+      'Fresno CA, Oakland CA',
+      'Oakland, California | United States',
+    ]) {
+      const m = matchResult(ada, result('Ada Lee', [shown]));
+      expect(m.level, shown).toBe('likely');
+      expect(m.reasons, shown).toContain('Lists your state.');
+    }
+  });
+
+  it('does not match part of a longer place name or a word in a label', () => {
+    const m = matchResult(ada, result('Ada Lee', ['Lives in: West Oaklandia, IN']));
+    expect(m.level).toBe('possible');
+    expect(m.reasons).not.toContain('Lists your state.');
+  });
 });

@@ -1,0 +1,77 @@
+# FamilyTreeNow: free genealogy and people search.
+# Checked on 2027-01-01 in a plain app window (Electron, no automation tools,
+# no disguise), one visit each, with the generic name "John Smith".
+schema_version: 1
+id: familytreenow
+name: FamilyTreeNow
+website: https://www.familytreenow.com
+covers:
+  - 'familytreenow.com'
+region: [US]
+automation: full
+status: draft
+last_verified: 2027-01-01
+
+search:
+  method: url-template
+  url: 'https://www.familytreenow.com/search/genealogy/results?first={first_name}&last={last_name}'
+  sends: [first_name, last_name]
+  not_found_text:
+    - 'No records found'
+  result_fields:
+    item: '#summaryResults > tbody > tr'
+    name: 'h2.seo-heading'
+    age: 'table.table-nested tr'
+    city: 'table.table-nested tr'
+    link: 'a.detail-link'
+    link_attr: 'data-perma-link'
+  notes:
+    - "A made-up name showed '0 Records for ...' and 'No records found'."
+    - "The search said '249 Records for John Smith'. Each record is a table row with 'Name', 'Born', 'Age', 'Lives in', 'Lived' and 'Related'."
+    - "The page also has 'Sponsored Links' tables whose rows link to /send (a paid partner). The app reads only the #summaryResults table, which holds FamilyTreeNow's own records."
+    - "Each record's own address is in the link's data-perma-link attribute (/record/<ID>); its href is a shared search link, so the recipe reads data-perma-link."
+    - 'Age and places are read from the whole details table, because the rows have no separate classes. The matcher removes labels such as "Lives in:".'
+
+removal:
+  method: web-form
+  entry_url: https://www.familytreenow.com/optout
+  captcha: none
+  confirmation: unknown
+  fields:
+    - selector: '#FirstName'
+      value: first_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: '#LastName'
+      value: last_name
+      type: text
+      required: true
+      disclosure: listing
+    - selector: '#Email'
+      value: email
+      type: email
+      required: true
+      disclosure: extra
+      notes: 'A masked email address is recommended.'
+    - selector: '#ResidenceState'
+      value: state
+      type: select
+      required: true
+      disclosure: listing
+      notes: 'Two-letter state code, current state of residence. If it differs from the state on the listing, it is an extra disclosure.'
+  submit: "#optOutStart button[type='submit']"
+  manual_steps:
+    - 'Open the FamilyTreeNow privacy request page.'
+    - "Keep 'The person whose information is being opted out', enter your first and last name, an email (a masked one is recommended) and your current state."
+    - "Click 'Next' and follow the remaining steps, then open the link in any confirmation email."
+  notes:
+    - "The form (id optOutStart) has 'I am requesting as' (defaults to the person themselves), first, middle and last name, email and current state, then 'Next'. It posts to /optout."
+    - 'No captcha widget was found on the page on 2027-01-01.'
+    - "The steps after 'Next' and what confirms the request still need a volunteer test."
+
+sources:
+  - url: https://www.familytreenow.com/optout
+    checked: 2027-01-01
+  - url: https://www.familytreenow.com/search/genealogy/results?first=john&last=smith
+    checked: 2027-01-01

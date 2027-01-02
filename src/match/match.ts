@@ -25,16 +25,29 @@ function ageInRange(age: number, range: string): boolean {
   return low !== undefined && high !== undefined && age >= low && age <= high;
 }
 
-function cityMatches(cities: string[], city: string): boolean {
-  const want = words(city).join(' ');
-  return cities.some((c) => words(c.split(',')[0] ?? c).join(' ') === want);
+/**
+ * The place part of a shown text: drops a label such as "Lives in:" and an
+ * "Age 41 - " prefix, so "Age 41 - Houston, TX" becomes "Houston, TX".
+ */
+function placeText(text: string): string {
+  const afterLabel = text.includes(':') ? text.slice(text.lastIndexOf(':') + 1) : text;
+  return afterLabel.replace(/^\s*age\s*\d{1,3}\s*[-–]\s*/i, '');
 }
 
+/** True if the city's words appear together, as whole words, in a shown place. */
+function cityMatches(cities: string[], city: string): boolean {
+  const want = words(city).join(' ');
+  if (!want) return false;
+  return cities.some((c) => ` ${words(placeText(c)).join(' ')} `.includes(` ${want} `));
+}
+
+/** True if a shown place has the state's two-letter code (in capitals) or full name. */
 function stateMatches(cities: string[], stateCode: string): boolean {
-  const full = (US_STATES[stateCode] ?? '').toLowerCase();
+  const full = words(US_STATES[stateCode] ?? '').join(' ');
   return cities.some((c) => {
-    const last = (c.split(',').pop() ?? '').trim();
-    return last.toUpperCase() === stateCode || last.toLowerCase() === full;
+    const place = placeText(c);
+    if (new RegExp(`(^|[^A-Za-z])${stateCode}([^A-Za-z]|$)`).test(place)) return true;
+    return full !== '' && ` ${words(place).join(' ')} `.includes(` ${full} `);
   });
 }
 
