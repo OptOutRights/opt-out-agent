@@ -1,6 +1,7 @@
 import { app, BrowserWindow, session } from 'electron';
 import path from 'node:path';
 import { loadRecipes } from '../recipes/load';
+import { loadDirectory } from '../directory/directory';
 import type { BrokerBrowser } from './broker-browser';
 import { registerIpc } from './ipc';
 
@@ -60,7 +61,12 @@ void app.whenReady().then(() => {
       : path.join(app.getAppPath(), 'recipes');
   const { recipes, skipped } = loadRecipes(recipesDir);
   if (skipped.length > 0) console.warn(`Skipped invalid recipes: ${skipped.join(', ')}`);
-  broker = registerIpc(recipes, () => mainWindow);
+  // Development only: tests can make saved requests due for a re-check at once.
+  const recheckDays =
+    !app.isPackaged && process.env.OPT_OUT_AGENT_RECHECK_DAYS
+      ? Number(process.env.OPT_OUT_AGENT_RECHECK_DAYS)
+      : undefined;
+  broker = registerIpc(recipes, loadDirectory(recipesDir), () => mainWindow, { recheckDays });
 
   createWindow();
 

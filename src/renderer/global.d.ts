@@ -89,6 +89,14 @@ interface SendResult {
   request?: TrackedRequest;
 }
 
+type AddListingResult =
+  | { kind: 'invalid' | 'unknown' }
+  | { kind: 'recipe'; listings: Listing[] }
+  | {
+      kind: 'directory';
+      broker: { name: string; domain: string; hasOptOut: boolean; email?: string };
+    };
+
 interface OptOutApi {
   versions: { electron: string; chrome: string };
   submitProfile(profile: Record<string, string>): Promise<{ errors: string[]; plan?: PlanSite[] }>;
@@ -97,7 +105,12 @@ interface OptOutApi {
   ): Promise<{ approved: ApprovedSearch[]; errors: string[] }>;
   runSearch(): Promise<SearchOutcome>;
   searchVisible(siteId: string): Promise<{ summary: SiteSummary; listings: Listing[] } | undefined>;
-  openEngine(siteId: string): Promise<boolean>;
+  searchExternal(siteId: string): Promise<boolean>;
+  openEngine(siteId: string): Promise<{ opened: number; total: number } | undefined>;
+  addListing(link: string): Promise<AddListingResult>;
+  openDirectoryOptOut(domain: string): Promise<boolean>;
+  openFormExternal(listingId: string): Promise<boolean>;
+  copyField(listingId: string, key: string): Promise<boolean>;
   planRemoval(ids: string[]): Promise<RemovalPlan[]>;
   sendRemoval(listingId: string, approvedKeys: string[]): Promise<SendResult>;
   finishRemoval(listingId: string): Promise<TrackedRequest | undefined>;

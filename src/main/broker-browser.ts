@@ -47,6 +47,9 @@ export class BrokerBrowser {
     win.webContents.on('will-navigate', guard);
     win.webContents.on('will-redirect', guard);
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+    // Don't let broker pages reach devices on the local network or learn local
+    // IP addresses through WebRTC (this also avoids macOS's local network prompt).
+    win.webContents.setWebRTCIPHandlingPolicy('disable_non_proxied_udp');
     this.windows.add(win);
     win.on('closed', () => this.windows.delete(win));
     return win;

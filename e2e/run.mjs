@@ -37,6 +37,14 @@ const app = await electron.launch({
 });
 try {
   const win = await app.firstWindow();
+  // Record links the app would open in the user's own browser, instead of opening them.
+  await app.evaluate(({ shell }) => {
+    globalThis.opened = [];
+    shell.openExternal = async (url) => {
+      globalThis.opened.push(url);
+    };
+  });
+  const openedLinks = () => app.evaluate(() => globalThis.opened);
   const statusOf = (selector) => win.textContent(selector);
 
   await win.fill('input[name=first_name]', 'Ada');
@@ -55,6 +63,24 @@ try {
     cards.map((c) => c.className.split(' ').pop()),
   );
   check(levels.join() === 'likely,unlikely,unlikely', `match levels: ${levels.join(', ')}`);
+
+  // A link the user found themselves on a site the app has a recipe for.
+  await win.fill('#add-link input', `http://127.0.0.1:${broker.port}/person/ada-lee-found`);
+  await win.click('#add-link button');
+  await win.waitForFunction(() => document.querySelectorAll('#listing-list .listing').length === 4);
+  check(
+    (await statusOf('#listing-list')).includes('You added this link.'),
+    'a pasted link becomes a listing',
+  );
+  await win.fill('#add-link input', 'https://www.spokeo.com/Ada-Lee');
+  await win.click('#add-link button');
+  await win.waitForFunction(() => document.querySelector('#add-link .answer').textContent);
+  check(
+    (await statusOf('#add-link .answer')).includes("isn't in the broker directory"),
+    'an unknown site is reported (no directory in the test recipes)',
+  );
+  // Keep the rest of the test on the listing the search found.
+  await win.locator('#listing-list .listing').first().locator('input[value=not]').check();
 
   await win.click('#results-continue');
   await win.waitForSelector('#screen-removal:not([hidden])');
@@ -77,6 +103,20 @@ try {
     JSON.stringify(broker.state.forms) ===
       '[{"f":"Ada","l":"Lee","e":"mask@relay.example","s":"CA"}]',
     `broker received exactly the approved details: ${JSON.stringify(broker.state.forms)}`,
+  );
+
+  // Fallback for a check that keeps looping: the form opens in the user's own
+  // browser, and each approved detail has a Copy button.
+  await win.click('#removal-list .actions button:nth-child(2)');
+  await win.waitForSelector('#removal-list .copy-panel button');
+  check(
+    (await openedLinks()).some((u) => u.startsWith(`http://127.0.0.1:${broker.port}/optout`)),
+    "own-browser button opens the form in the user's browser",
+  );
+  await win.click('#removal-list .copy-panel li:nth-child(3) button');
+  check(
+    (await app.evaluate(({ clipboard }) => clipboard.readText())) === 'mask@relay.example',
+    'Copy puts the approved detail on the clipboard',
   );
 
   const link = '#removal-list .after input[type=url]';

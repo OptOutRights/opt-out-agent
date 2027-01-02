@@ -25,7 +25,7 @@ export interface FoundListing extends RawResult {
 export function extractionScript(fields: ResultFields): string {
   return `(() => {
   const f = ${JSON.stringify(fields)};
-  const clean = (s) => (s || '').replace(/\\s+/g, ' ').trim();
+  const clean = (s) => (s || '').replace(/\\s+/g, ' ').trim().replace(/[,;\\s]+$/, '');
   // innerText skips hidden text, which some sites repeat inside addresses.
   const text = (n) => clean(n ? (n.innerText || n.textContent) : '');
   const all = (root, sel) => sel ? [...root.querySelectorAll(sel)].map(text).filter(Boolean) : [];

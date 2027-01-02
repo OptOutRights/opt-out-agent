@@ -14,6 +14,8 @@ export interface SessionState {
   approved?: ApprovedSearch[];
   listings?: (FoundListing & { match: MatchResult })[];
   removalPlans?: Record<string, RemovalPlan>;
+  /** How many groups of broker sites each search engine has opened so far. */
+  engineRounds?: Record<string, number>;
   /** Requests sent this session. Saved to disk only if tracking is on. */
   requests?: TrackedRequest[];
 }

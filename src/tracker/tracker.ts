@@ -59,8 +59,8 @@ export function judgeRecheck(listingUrl: string, check: PageCheck): TrackStatus 
 /** Days to wait before the first re-check, after a request is sent. */
 export const FIRST_RECHECK_DAYS = 3;
 
-export function isDue(request: TrackedRequest, now: Date): boolean {
+export function isDue(request: TrackedRequest, now: Date, days = FIRST_RECHECK_DAYS): boolean {
   if (request.status === 'removed' || !request.listingUrl) return false;
   const since = new Date(request.lastChecked ?? request.sentAt).getTime();
-  return now.getTime() - since >= FIRST_RECHECK_DAYS * 24 * 60 * 60 * 1000;
+  return now.getTime() - since >= days * 24 * 60 * 60 * 1000;
 }
